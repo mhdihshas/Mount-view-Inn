@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mount View Inn — Central Kandy Stay</title>
+    <meta
+      name="description"
+      content="Family-run 3-star inn on William Gopallawa Mawatha in central Kandy, 850 m from Kandy Railway Station. Private kitchens, free WiFi, free private parking."
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('mvi-theme');
+          var theme = stored === 'light' ? 'light' : 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-CRd35Z6p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DEUsKu8j.css">
+  </head>
+  <body class="bg-page text-ink antialiased selection:bg-cta selection:text-cta-fg">
+    <div id="root"></div>
+  </body>
+</html>
