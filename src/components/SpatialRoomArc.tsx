@@ -12,7 +12,7 @@ function getRoomBadges(room: Room): { label: string; className: string }[] {
   if (room.hasAC === true) {
     badges.push({
       label: 'A/C Included',
-      className: 'bg-[#17523B] text-[#F5F1E8] dark:bg-[#2F8662] dark:text-[#F5F1E8]',
+      className: 'bg-[#224B68] text-[#FAF6F0] dark:bg-[#4C8AB5] dark:text-[#0D151E]',
     });
   } else {
     badges.push({
@@ -158,8 +158,8 @@ export function SpatialRoomArc() {
             data-cursor="PREV"
             className={`absolute top-[37%] left-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 shadow-lg transition-all duration-200 md:left-0 md:h-12 md:w-12 lg:-left-2 ${
               canPrev
-                ? 'border-[#133A2B] bg-white text-[#133A2B] hover:scale-105 hover:bg-[#133A2B] hover:text-[#FBF8F3] dark:border-[#D4B062] dark:bg-[#183B2D] dark:text-[#D4B062] dark:hover:bg-[#D4B062] dark:hover:text-[#0B110E]'
-                : 'pointer-events-none border-[#133A2B]/60 bg-white text-[#133A2B]/70 opacity-50 dark:border-[#D4B062]/55 dark:bg-[#183B2D] dark:text-[#D4B062]/75'
+                ? 'border-[#162636] bg-white text-[#162636] hover:scale-105 hover:bg-[#162636] hover:text-[#FAF6F0] dark:border-[#E0AD5B] dark:bg-[#192D40] dark:text-[#E0AD5B] dark:hover:bg-[#E0AD5B] dark:hover:text-[#0D151E]'
+                : 'pointer-events-none border-[#162636]/60 bg-white text-[#162636]/70 opacity-50 dark:border-[#E0AD5B]/55 dark:bg-[#192D40] dark:text-[#E0AD5B]/75'
             }`}
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -173,8 +173,8 @@ export function SpatialRoomArc() {
             data-cursor="NEXT"
             className={`absolute top-[37%] right-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 shadow-lg transition-all duration-200 md:right-0 md:h-12 md:w-12 lg:-right-2 ${
               canNext
-                ? 'border-[#133A2B] bg-white text-[#133A2B] hover:scale-105 hover:bg-[#133A2B] hover:text-[#FBF8F3] dark:border-[#D4B062] dark:bg-[#183B2D] dark:text-[#D4B062] dark:hover:bg-[#D4B062] dark:hover:text-[#0B110E]'
-                : 'pointer-events-none border-[#133A2B]/60 bg-white text-[#133A2B]/70 opacity-50 dark:border-[#D4B062]/55 dark:bg-[#183B2D] dark:text-[#D4B062]/75'
+                ? 'border-[#162636] bg-white text-[#162636] hover:scale-105 hover:bg-[#162636] hover:text-[#FAF6F0] dark:border-[#E0AD5B] dark:bg-[#192D40] dark:text-[#E0AD5B] dark:hover:bg-[#E0AD5B] dark:hover:text-[#0D151E]'
+                : 'pointer-events-none border-[#162636]/60 bg-white text-[#162636]/70 opacity-50 dark:border-[#E0AD5B]/55 dark:bg-[#192D40] dark:text-[#E0AD5B]/75'
             }`}
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />

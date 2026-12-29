@@ -171,9 +171,9 @@ export function FacilitiesPage() {
                         />
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B120F]/65 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D151E]/65 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
-                        <span className="pointer-events-none absolute right-3 bottom-3 rounded-[2px] bg-[#D97E5F] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F5F1E8] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        <span className="pointer-events-none absolute right-3 bottom-3 rounded-[2px] bg-[#A64329] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FAF6F0] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                           {String(index + 1).padStart(2, '0')} · View
                         </span>
                       </div>
@@ -292,7 +292,7 @@ export function FacilitiesPage() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             style={{ perspective: '1200px' }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#070D0A]/94 p-4 backdrop-blur-md sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1219]/94 p-4 backdrop-blur-md sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={`${activePhoto.title} photo viewer`}
@@ -304,11 +304,11 @@ export function FacilitiesPage() {
               exit={{ opacity: 0, scale: 0.94, rotateX: 2 }}
               transition={{ duration: 0.3, ease: LUXURY_EASE }}
               style={{ transformOrigin: 'center center' }}
-              className="relative flex max-h-[92vh] w-full max-w-[1060px] flex-col overflow-hidden bg-[#0E1914] will-change-transform"
+              className="relative flex max-h-[92vh] w-full max-w-[1060px] flex-col overflow-hidden bg-[#111D28] will-change-transform"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5 text-[#F5F1E8]">
-                <p className="text-[12px] uppercase tracking-[0.14em] tabular-nums text-[#D6B265]">
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5 text-[#F4EFE8]">
+                <p className="text-[12px] uppercase tracking-[0.14em] tabular-nums text-[#E0AD5B]">
                   {lightboxState.index + 1} / {visiblePhotos.length}
                 </p>
                 <button

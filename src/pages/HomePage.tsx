@@ -59,7 +59,7 @@ export function HomePage() {
       {/* BAND 1 — Full-Bleed Landscape Backdrop Hero + Floating Light-Theme Booking Card */}
       <section
         ref={heroRef}
-        className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#0A1813] pt-24 pb-10 md:pt-28"
+        className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#0D1A26] pt-24 pb-10 md:pt-28"
       >
         {/* Full-Bleed Landscape Backdrop — Crisp Kandy hills filling frame, pink sign cropped out */}
         <motion.div
@@ -77,14 +77,14 @@ export function HomePage() {
           />
         </motion.div>
 
-        {/* Light Directional Scrim — keeps left text crisp while hills & sky breathe vividly */}
+        {/* Light Directional Ceylon Indigo Scrim — keeps left text crisp while hills & sky breathe vividly */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#091913]/82 via-[#0C2119]/46 to-[#091913]/22"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0D1A26]/82 via-[#15283A]/44 to-[#0D1A26]/20"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091913]/52 via-transparent to-[#091913]/24"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1A26]/52 via-transparent to-[#0D1A26]/24"
         />
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 md:px-10 lg:grid-cols-12 lg:gap-10 lg:px-12">
@@ -94,14 +94,14 @@ export function HomePage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: LUXURY_EASE }}
-              className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D6B265]"
+              className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E0AD5B]"
             >
               <motion.span
                 aria-hidden="true"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.7, ease: LUXURY_EASE }}
-                className="h-[2px] w-9 origin-left bg-[#D97E5F]"
+                className="h-[2px] w-9 origin-left bg-[#DC7254]"
               />
               DEIYANNEWELA · KANDY 20000
             </motion.p>
@@ -124,7 +124,7 @@ export function HomePage() {
                   animate={{ y: '0%' }}
                   transition={{ duration: 0.82, delay: 0.14, ease: LUXURY_EASE }}
                 >
-                  in <em className="italic text-[#D6B265]">central Kandy.</em>
+                  in <em className="italic text-[#E0AD5B]">central Kandy.</em>
                 </motion.span>
               </span>
             </h1>
@@ -133,7 +133,7 @@ export function HomePage() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.24, ease: LUXURY_EASE }}
-              className="mt-5 max-w-[48ch] text-[15px] leading-[1.7] text-[#E8EFEA] drop-shadow-[0_1px_12px_rgba(9,25,19,0.78)] sm:text-[17px]"
+              className="mt-5 max-w-[48ch] text-[15px] leading-[1.7] text-[#E8EEF2] drop-shadow-[0_1px_12px_rgba(13,26,38,0.82)] sm:text-[17px]"
             >
               Family-run 3-star inn on William Gopallawa Mawatha — 850 m from Kandy Railway
               Station, with private kitchenettes and free gated parking.
@@ -148,7 +148,7 @@ export function HomePage() {
             >
               <Link
                 to="/reviews"
-                className="tabular-nums underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#F5F1E8] hover:decoration-[#D6B265]"
+                className="tabular-nums underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#F4EFE8] hover:decoration-[#E0AD5B]"
               >
                 <strong className="font-semibold text-[#F5F1E8]">
                   {RATINGS.bookingCom.score.toFixed(1)} / 10
@@ -298,20 +298,20 @@ export function HomePage() {
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6B265]">
-                <span aria-hidden="true" className="h-px w-7 bg-[#D6B265]" />
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E0AD5B]">
+                <span aria-hidden="true" className="h-px w-7 bg-[#E0AD5B]" />
                 Guest Score
               </p>
               <motion.div
                 style={{ y: monumentY }}
                 className="mt-4 flex items-baseline gap-3 will-change-transform"
               >
-                <span className="font-serif text-[78px] font-normal leading-none tracking-[-0.03em] text-[#F5F1E8] sm:text-[96px]">
+                <span className="font-serif text-[78px] font-normal leading-none tracking-[-0.03em] text-[#F4EFE8] sm:text-[96px]">
                   <CountUp to={RATINGS.bookingCom.score} decimals={1} />
                 </span>
-                <span className="font-serif text-[26px] text-[#B9C6BE]">/ 10</span>
+                <span className="font-serif text-[26px] text-[#AEBCC9]">/ 10</span>
               </motion.div>
-              <p className="mt-2 text-[14px] text-[#D0DCD4] tabular-nums">
+              <p className="mt-2 text-[14px] text-[#D4DCE3] tabular-nums">
                 Booking.com ({RATINGS.bookingCom.reviewCount} reviews) · Google Maps{' '}
                 {RATINGS.googleMaps.score.toFixed(1)}/5 ({RATINGS.googleMaps.reviewCount})
               </p>
@@ -324,8 +324,8 @@ export function HomePage() {
                 ].map((bar) => (
                   <div key={bar.label}>
                     <div className="flex justify-between text-[13px]">
-                      <span className="text-[#D0DCD4]">{bar.label}</span>
-                      <span className="tabular-nums font-semibold text-[#D6B265]">
+                      <span className="text-[#D4DCE3]">{bar.label}</span>
+                      <span className="tabular-nums font-semibold text-[#E0AD5B]">
                         {bar.score.toFixed(1)}
                       </span>
                     </div>
@@ -335,7 +335,7 @@ export function HomePage() {
                         whileInView={{ scaleX: bar.score / 10 }}
                         viewport={{ once: true, amount: 'some' }}
                         transition={{ duration: 0.85, ease: LUXURY_EASE }}
-                        className="h-full origin-left rounded-full bg-[#D6B265]"
+                        className="h-full origin-left rounded-full bg-[#E0AD5B]"
                       />
                     </div>
                   </div>
@@ -348,7 +348,7 @@ export function HomePage() {
                 <div className="min-h-[260px] rounded-[12px] border border-white/14 bg-white/[0.06] p-8 backdrop-blur-md sm:p-10">
                   <span
                     aria-hidden="true"
-                    className="block font-serif text-[64px] leading-none text-[#D97E5F] -mb-6"
+                    className="block font-serif text-[64px] leading-none text-[#DC7254] -mb-6"
                   >
                     “
                   </span>
@@ -360,15 +360,15 @@ export function HomePage() {
                       exit={{ opacity: 0, y: -12 }}
                       transition={{ duration: 0.35, ease: LUXURY_EASE }}
                     >
-                      <blockquote className="font-serif text-[23px] font-normal leading-[1.48] text-[#F5F1E8] sm:text-[29px]">
+                      <blockquote className="font-serif text-[23px] font-normal leading-[1.48] text-[#F4EFE8] sm:text-[29px]">
                         {activeQuote.quote}
                       </blockquote>
-                      <p className="mt-8 text-[13px] text-[#D0DCD4]">
-                        <span className="font-semibold text-[#F5F1E8]">
+                      <p className="mt-8 text-[13px] text-[#D4DCE3]">
+                        <span className="font-semibold text-[#F4EFE8]">
                           {activeQuote.author}
                         </span>
                         {activeQuote.country ? ` · ${activeQuote.country}` : ''} ·{' '}
-                        <span className="text-[#D6B265]">
+                        <span className="text-[#E0AD5B]">
                           {activeQuote.source}
                           {activeQuote.ratingLabel ? ` (${activeQuote.ratingLabel})` : ''}
                         </span>{' '}
@@ -385,7 +385,7 @@ export function HomePage() {
                     type="button"
                     onClick={() => stepQuote(-1)}
                     aria-label="Previous guest quote"
-                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:bg-[#D6B265] hover:text-[#0B120F]"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 text-[#F4EFE8] transition-colors hover:border-[#E0AD5B] hover:bg-[#E0AD5B] hover:text-[#0D151E]"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -393,7 +393,7 @@ export function HomePage() {
                     type="button"
                     onClick={() => stepQuote(1)}
                     aria-label="Next guest quote"
-                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:bg-[#D6B265] hover:text-[#0B120F]"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 text-[#F4EFE8] transition-colors hover:border-[#E0AD5B] hover:bg-[#E0AD5B] hover:text-[#0D151E]"
                   >
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -405,7 +405,7 @@ export function HomePage() {
                         onClick={() => setQuoteIndex(i)}
                         aria-label={`Show quote from ${q.author}`}
                         className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                          i === quoteIndex ? 'w-6 bg-[#D6B265]' : 'w-1.5 bg-white/30'
+                          i === quoteIndex ? 'w-6 bg-[#E0AD5B]' : 'w-1.5 bg-white/30'
                         }`}
                       />
                     ))}
@@ -414,7 +414,7 @@ export function HomePage() {
 
                 <Link
                   to="/reviews"
-                  className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#D6B265] transition-colors hover:text-[#F5F1E8]"
+                  className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#E0AD5B] transition-colors hover:text-[#F4EFE8]"
                 >
                   All reviews & ratings
                   <ArrowRight

@@ -36,7 +36,7 @@ export function Navbar() {
 
   return (
     <header className="fixed top-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-6xl -translate-x-1/2 md:top-4">
-      <div className="theme-surface flex h-14 items-center justify-between rounded-full border border-[#133A2B]/12 bg-[#FBF8F3]/90 px-5 shadow-[0_12px_36px_-18px_rgba(11,18,15,0.28)] backdrop-blur-xl md:h-16 md:px-6 dark:border-[#F5F1E8]/12 dark:bg-[#0E1814]/88 dark:shadow-[0_14px_40px_-18px_rgba(0,0,0,0.65)]">
+      <div className="theme-surface flex h-14 items-center justify-between rounded-full border border-[#162636]/12 bg-[#FAF6F0]/90 px-5 shadow-[0_12px_36px_-18px_rgba(11,18,25,0.28)] backdrop-blur-xl md:h-16 md:px-6 dark:border-[#F4EFE8]/12 dark:bg-[#0D151E]/88 dark:shadow-[0_14px_40px_-18px_rgba(0,0,0,0.65)]">
         <Link
           to="/"
           className="group flex items-baseline gap-2.5 whitespace-nowrap leading-none focus-visible:rounded-full"
@@ -119,7 +119,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.26, ease: LUXURY_EASE }}
-            className="mt-2.5 max-h-[calc(100svh-5.25rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#133A2B]/12 bg-[#FBF8F3]/95 p-5 shadow-2xl backdrop-blur-xl lg:hidden dark:border-[#F5F1E8]/12 dark:bg-[#0E1814]/95"
+            className="mt-2.5 max-h-[calc(100svh-5.25rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#162636]/12 bg-[#FAF6F0]/95 p-5 shadow-2xl backdrop-blur-xl lg:hidden dark:border-[#F4EFE8]/12 dark:bg-[#14202C]/95"
           >
             <nav className="flex flex-col" aria-label="Mobile">
               {NAV_ITEMS.map((item) => {

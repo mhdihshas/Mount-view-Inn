@@ -226,7 +226,7 @@ export function ScrollytellingSpaces() {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-4 rounded-[8px] border border-white/15 bg-[#0B120F]/72 px-4 py-2.5 text-[12px] text-[#F5F1E8] backdrop-blur-md">
+              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-4 rounded-[8px] border border-white/15 bg-[#0D151E]/74 px-4 py-2.5 text-[12px] text-[#F4EFE8] backdrop-blur-md">
                 <span>{currentChapter.image.caption}</span>
                 <span className="shrink-0 font-semibold text-[#D6B265] tabular-nums">
                   {currentChapter.number} / 03

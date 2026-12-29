@@ -23,9 +23,9 @@ const SOURCE_TABS: { id: SourceFilter; label: string }[] = [
 ];
 
 const SUB_BAR_COLORS = [
-  'bg-[#17523B] dark:bg-[#2F8662]',
-  'bg-[#D6B265]',
-  'bg-[#B85A3C] dark:bg-[#D97E5F]',
+  'bg-[#224B68] dark:bg-[#4C8AB5]',
+  'bg-[#E0AD5B]',
+  'bg-[#A64329] dark:bg-[#DC7254]',
 ] as const;
 
 export function ReviewsPage() {
@@ -52,19 +52,19 @@ export function ReviewsPage() {
               href={EXTERNAL_LINKS.bookingCom}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#F5F1E8] underline decoration-[#D6B265]/50 underline-offset-4 transition-colors hover:text-[#D6B265]"
+              className="inline-flex items-center gap-1 text-[#F4EFE8] underline decoration-[#E0AD5B]/50 underline-offset-4 transition-colors hover:text-[#E0AD5B]"
             >
               Booking.com
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#D97E5F]" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DC7254]" aria-hidden="true" />
             </a>
             <a
               href={EXTERNAL_LINKS.googleMaps}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#F5F1E8] underline decoration-[#D6B265]/50 underline-offset-4 transition-colors hover:text-[#D6B265]"
+              className="inline-flex items-center gap-1 text-[#F4EFE8] underline decoration-[#E0AD5B]/50 underline-offset-4 transition-colors hover:text-[#E0AD5B]"
             >
               Google Maps
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#D97E5F]" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DC7254]" aria-hidden="true" />
             </a>
           </div>
         }
@@ -78,19 +78,19 @@ export function ReviewsPage() {
               <div className="h-full rounded-[2px] border border-white/14 bg-white/[0.05] p-6 backdrop-blur-sm sm:p-8">
                 <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/14 pb-6">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6B265]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E0AD5B]">
                       Booking.com
                     </p>
-                    <p className="mt-2 font-serif text-[64px] font-normal leading-none text-[#F5F1E8] sm:text-[74px]">
+                    <p className="mt-2 font-serif text-[64px] font-normal leading-none text-[#F4EFE8] sm:text-[74px]">
                       <CountUp to={RATINGS.bookingCom.score} decimals={1} />
-                      <span className="text-[24px] text-[#B9C6BE]"> / 10</span>
+                      <span className="text-[24px] text-[#AEBCC9]"> / 10</span>
                     </p>
                   </div>
                   <div className="text-left sm:text-right">
-                    <p className="text-[16px] font-semibold text-[#D6B265]">
+                    <p className="text-[16px] font-semibold text-[#E0AD5B]">
                       {RATINGS.bookingCom.label}
                     </p>
-                    <p className="mt-1 text-[13px] text-[#D0DCD4] tabular-nums">
+                    <p className="mt-1 text-[13px] text-[#D4DCE3] tabular-nums">
                       <CountUp to={RATINGS.bookingCom.reviewCount} /> verified reviews
                     </p>
                   </div>
@@ -104,9 +104,9 @@ export function ReviewsPage() {
                         key={row.label}
                         className="grid grid-cols-[126px_1fr_44px] items-center gap-4 text-[13px]"
                       >
-                        <span className="text-[#F5F1E8]">
+                        <span className="text-[#F4EFE8]">
                           {row.label}{' '}
-                          <span className="tabular-nums text-[#B9C6BE]">({row.scoreRange})</span>
+                          <span className="tabular-nums text-[#AEBCC9]">({row.scoreRange})</span>
                         </span>
                         <div className="h-[4px] overflow-hidden rounded-full bg-white/15">
                           <motion.div
@@ -118,11 +118,11 @@ export function ReviewsPage() {
                               delay: idx * 0.06,
                               ease: LUXURY_EASE,
                             }}
-                            className="h-full origin-left rounded-full bg-[#D6B265]"
+                            className="h-full origin-left rounded-full bg-[#E0AD5B]"
                             aria-hidden="true"
                           />
                         </div>
-                        <span className="text-right tabular-nums text-[#D6B265]">
+                        <span className="text-right tabular-nums text-[#E0AD5B]">
                           {row.count}
                         </span>
                       </li>
@@ -135,17 +135,17 @@ export function ReviewsPage() {
             <div className="flex flex-col justify-between gap-6 lg:col-span-5">
               <TiltCard maxTilt={2.5} sheen edgeGlow className="rounded-[2px]">
                 <div className="rounded-[2px] border border-white/14 bg-white/[0.05] p-6 backdrop-blur-sm sm:p-8">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D97E5F]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DC7254]">
                     Google Maps
                   </p>
-                  <p className="mt-2 font-serif text-[64px] font-normal leading-none text-[#F5F1E8] sm:text-[72px]">
+                  <p className="mt-2 font-serif text-[64px] font-normal leading-none text-[#F4EFE8] sm:text-[72px]">
                     <CountUp to={RATINGS.googleMaps.score} decimals={1} />
-                    <span className="text-[24px] text-[#B9C6BE]"> / 5</span>
+                    <span className="text-[24px] text-[#AEBCC9]"> / 5</span>
                   </p>
-                  <p className="mt-2 text-[14px] text-[#D0DCD4] tabular-nums">
+                  <p className="mt-2 text-[14px] text-[#D4DCE3] tabular-nums">
                     Based on <CountUp to={RATINGS.googleMaps.reviewCount} /> Google reviews ·
                     Neighborhood score{' '}
-                    <span className="font-semibold text-[#D6B265]">
+                    <span className="font-semibold text-[#E0AD5B]">
                       {RATINGS.googleMaps.neighborhoodLocationScore.toFixed(1)}
                     </span>
                   </p>

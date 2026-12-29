@@ -7,23 +7,47 @@ import {
   type ReactNode,
 } from 'react';
 
+export interface DrawerPrefill {
+  checkIn?: string;
+  checkOut?: string;
+  adults?: number;
+  roomSlug?: string;
+}
+
 interface BookingDrawerContextValue {
   isOpen: boolean;
-  openDrawer: () => void;
+  prefill: DrawerPrefill | null;
+  openDrawer: (initial?: DrawerPrefill | unknown) => void;
   closeDrawer: () => void;
+  clearPrefill: () => void;
 }
 
 const BookingDrawerContext = createContext<BookingDrawerContextValue | null>(null);
 
 export function BookingDrawerProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [prefill, setPrefill] = useState<DrawerPrefill | null>(null);
 
-  const openDrawer = useCallback(() => setIsOpen(true), []);
+  const openDrawer = useCallback((initial?: DrawerPrefill | unknown) => {
+    if (
+      initial &&
+      typeof initial === 'object' &&
+      !('nativeEvent' in initial) &&
+      ('checkIn' in initial || 'checkOut' in initial || 'adults' in initial || 'roomSlug' in initial)
+    ) {
+      setPrefill(initial as DrawerPrefill);
+    } else {
+      setPrefill(null);
+    }
+    setIsOpen(true);
+  }, []);
+
   const closeDrawer = useCallback(() => setIsOpen(false), []);
+  const clearPrefill = useCallback(() => setPrefill(null), []);
 
   const value = useMemo(
-    () => ({ isOpen, openDrawer, closeDrawer }),
-    [isOpen, openDrawer, closeDrawer]
+    () => ({ isOpen, prefill, openDrawer, closeDrawer, clearPrefill }),
+    [isOpen, prefill, openDrawer, closeDrawer, clearPrefill]
   );
 
   return (

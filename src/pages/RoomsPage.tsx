@@ -31,7 +31,7 @@ function getRoomBadges(room: Room): { label: string; className: string }[] {
   if (room.hasAC === true) {
     badges.push({
       label: 'A/C Included',
-      className: 'bg-[#17523B] text-[#F5F1E8] dark:bg-[#2F8662] dark:text-[#F5F1E8]',
+      className: 'bg-[#224B68] text-[#FAF6F0] dark:bg-[#4C8AB5] dark:text-[#0D151E]',
     });
   } else {
     badges.push({
@@ -73,13 +73,13 @@ export function RoomsPage() {
         title="Rooms & Sample Rates"
         subtitle="Six listed room categories, each with a private kitchen, ensuite bathroom, and free WiFi. Air conditioning is confirmed only on the two categories marked A/C Included."
         aside={
-          <div className="border-l-2 border-[#D6B265] pl-4 text-[13px] leading-relaxed text-[#D0DCD4] lg:max-w-[34ch]">
-            <p className="font-semibold text-[#F5F1E8]">Sample rate reference</p>
+          <div className="border-l-2 border-[#E0AD5B] pl-4 text-[13px] leading-relaxed text-[#D4DCE3] lg:max-w-[34ch]">
+            <p className="font-semibold text-[#F4EFE8]">Sample rate reference</p>
             <p className="mt-0.5 tabular-nums">
               {SAMPLE_RATE_WINDOW.shortRangeLabel} · 2 nights · taxes & charges included · rates vary by dates
             </p>
             {rateNote && (
-              <p className="mt-1 text-[12px] text-[#D6B265]">{rateNote}</p>
+              <p className="mt-1 text-[12px] text-[#E0AD5B]">{rateNote}</p>
             )}
           </div>
         }
@@ -108,7 +108,7 @@ export function RoomsPage() {
                     layoutId="rooms-filter-line"
                     transition={{ duration: 0.3, ease: LUXURY_EASE }}
                     aria-hidden="true"
-                    className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#D97E5F]"
+                    className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#DC7254]"
                   />
                 )}
               </button>
@@ -284,7 +284,7 @@ export function RoomsPage() {
                     </td>
                     <td className="px-4 py-4">
                       {room.hasAC === true ? (
-                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#17523B] px-2 py-0.5 text-[11px] font-semibold text-[#F5F1E8] dark:bg-[#2F8662]">
+                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#224B68] px-2 py-0.5 text-[11px] font-semibold text-[#FAF6F0] dark:bg-[#4C8AB5] dark:text-[#0D151E]">
                           <Check className="h-3 w-3" aria-hidden="true" />
                           A/C Included
                         </span>

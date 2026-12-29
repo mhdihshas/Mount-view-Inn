@@ -109,11 +109,11 @@ export function LocationPage() {
             <button
               type="button"
               onClick={handleCopyAddress}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[2px] border border-white/25 px-4 text-[13px] font-medium text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:text-[#D6B265]"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[2px] border border-white/25 px-4 text-[13px] font-medium text-[#F4EFE8] transition-colors hover:border-[#E0AD5B] hover:text-[#E0AD5B]"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#D6B265]" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 text-[#E0AD5B]" aria-hidden="true" />
                   Copied
                 </>
               ) : (
@@ -128,7 +128,7 @@ export function LocationPage() {
               href={EXTERNAL_LINKS.googleMaps}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-shimmer inline-flex h-10 items-center gap-1.5 rounded-[2px] bg-[#D6B265] px-5 text-[13px] font-semibold text-[#0B120F] transition-colors hover:bg-[#E3C47D]"
+              className="btn-shimmer inline-flex h-10 items-center gap-1.5 rounded-[2px] bg-[#DC7254] px-5 text-[13px] font-semibold text-[#0D151E] transition-colors hover:bg-[#E88468]"
             >
               Open in Google Maps
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -143,7 +143,7 @@ export function LocationPage() {
           <dl className="grid grid-cols-1 gap-5 sm:grid-cols-3">
             <TiltCard maxTilt={3} sheen edgeGlow className="rounded-[2px]">
               <div className="h-full rounded-[2px] border-t-[3px] border-t-accent-emerald bg-botanical p-6">
-                <dt className="font-serif text-[40px] font-normal leading-none text-accent-emerald dark:text-[#66C79A]">
+                <dt className="font-serif text-[40px] font-normal leading-none text-accent-emerald dark:text-[#6AA8D4]">
                   <CountUp to={RATINGS.googleMaps.neighborhoodLocationScore} decimals={1} />
                 </dt>
                 <dd className="mt-2 text-[13px] text-muted">

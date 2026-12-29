@@ -44,7 +44,7 @@ export function IntroCurtain() {
           initial={{ y: '0%' }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.65, ease: LUXURY_EASE }}
-          className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0D261C] text-[#F5F1E8]"
+          className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0F1B26] text-[#F4EFE8]"
         >
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -58,7 +58,7 @@ export function IntroCurtain() {
               height="24"
               viewBox="0 0 44 24"
               fill="none"
-              className="mb-4 text-[#D6B265]"
+              className="mb-4 text-[#E0AD5B]"
             >
               <path
                 d="M2 21L14.5 8.5L22 15.5L29.5 3.5L42 21"
@@ -77,10 +77,10 @@ export function IntroCurtain() {
                 strokeOpacity="0.45"
               />
             </svg>
-            <p className="font-serif text-[28px] font-medium tracking-[-0.015em] text-[#F5F1E8] sm:text-[34px]">
+            <p className="font-serif text-[28px] font-medium tracking-[-0.015em] text-[#F4EFE8] sm:text-[34px]">
               Mount View Inn
             </p>
-            <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#D6B265]">
+            <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#DC7254]">
               Kandy · Sri Lanka
             </p>
           </motion.div>

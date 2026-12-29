@@ -22,7 +22,7 @@ function getRoomBadges(room: Room): { label: string; className: string }[] {
   if (room.hasAC === true) {
     badges.push({
       label: 'A/C Included',
-      className: 'bg-[#17523B] text-[#F5F1E8] dark:bg-[#2F8662] dark:text-[#F5F1E8]',
+      className: 'bg-[#224B68] text-[#FAF6F0] dark:bg-[#4C8AB5] dark:text-[#0D151E]',
     });
   } else {
     badges.push({
@@ -80,8 +80,8 @@ function RoomFrontCard({
       onClick={!isActive && onSelectInactive ? onSelectInactive : undefined}
       className={`group relative flex h-full w-full flex-col rounded-[14px] border bg-surface transition-[border-color,box-shadow] duration-300 ${
         isActive
-          ? 'border-[#17523B]/45 shadow-[0_24px_48px_-22px_rgba(11,18,15,0.44)] dark:border-[#D6B265]/55 dark:shadow-[0_28px_54px_-20px_rgba(0,0,0,0.75)]'
-          : 'cursor-pointer border-hairline shadow-[0_14px_28px_-20px_rgba(11,18,15,0.28)] dark:shadow-[0_16px_32px_-18px_rgba(0,0,0,0.58)]'
+          ? 'border-[#224B68]/45 shadow-[0_24px_48px_-22px_rgba(11,18,25,0.44)] dark:border-[#E0AD5B]/55 dark:shadow-[0_28px_54px_-20px_rgba(0,0,0,0.75)]'
+          : 'cursor-pointer border-hairline shadow-[0_14px_28px_-20px_rgba(11,18,25,0.28)] dark:shadow-[0_16px_32px_-18px_rgba(0,0,0,0.58)]'
       }`}
     >
       {/* Edge-to-edge 4:3 Photo Frame — inner overflow-hidden so face root never breaks Chrome backface-visibility */}
@@ -190,7 +190,7 @@ function RoomRearShell({ index }: { index: number }) {
   return (
     <div
       aria-hidden="true"
-      className="flex h-full w-full flex-col items-center justify-center rounded-[14px] border border-[#133A2B]/14 bg-[#EDE4D6] text-[#133A2B]/65 shadow-[0_18px_36px_-22px_rgba(11,18,15,0.24)] dark:border-[#D6B265]/22 dark:bg-[#132920] dark:text-[#D6B265]/65 dark:shadow-[0_22px_40px_-22px_rgba(0,0,0,0.62)]"
+      className="flex h-full w-full flex-col items-center justify-center rounded-[14px] border border-[#162636]/14 bg-[#EAE0D2] text-[#A64329]/70 shadow-[0_18px_36px_-22px_rgba(11,18,25,0.24)] dark:border-[#E0AD5B]/22 dark:bg-[#172736] dark:text-[#E0AD5B]/70 dark:shadow-[0_22px_40px_-22px_rgba(0,0,0,0.62)]"
     >
       {/* Minimal Architectural Roofline Mark */}
       <svg
@@ -320,7 +320,7 @@ export function RoomCarousel3D() {
   }
 
   const arrowBtnClass =
-    'inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-[#133A2B] bg-white text-[#133A2B] shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#133A2B] hover:text-[#FBF8F3] md:h-12 md:w-12 dark:border-[#D4B062] dark:bg-[#183B2D] dark:text-[#D4B062] dark:hover:bg-[#D4B062] dark:hover:text-[#0B110E]';
+    'inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-[#162636] bg-white text-[#162636] shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#162636] hover:text-[#FAF6F0] md:h-12 md:w-12 dark:border-[#E0AD5B] dark:bg-[#192D40] dark:text-[#E0AD5B] dark:hover:bg-[#E0AD5B] dark:hover:text-[#0D151E]';
 
   return (
     <section
@@ -329,7 +329,7 @@ export function RoomCarousel3D() {
       className="theme-surface relative scroll-mt-28 overflow-x-clip border-y border-hairline bg-surface pt-24 pb-20 md:pt-28 md:pb-24"
     >
       {/* Subtle Kandy topographic contour art backdrop */}
-      <KandyContourArt className="absolute inset-0 h-full w-full text-[#133A2B] opacity-[0.06] dark:text-[#D6B265] dark:opacity-[0.09]" />
+      <KandyContourArt className="absolute inset-0 h-full w-full text-[#162636] opacity-[0.06] dark:text-[#E0AD5B] dark:opacity-[0.09]" />
 
       <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
         <div className="max-w-[600px]">
@@ -597,7 +597,7 @@ export function RoomCarousel3D() {
                     onClick={() => jumpToRoom(idx)}
                     className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
                       isActive
-                        ? 'w-7 bg-terracotta'
+                        ? 'w-7 bg-[#A64329] dark:bg-[#E0AD5B]'
                         : 'w-2 bg-hairline hover:bg-accent-emerald/60'
                     }`}
                   />

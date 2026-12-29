@@ -89,8 +89,8 @@ export function RoomDetailPage() {
         title={room.name}
         subtitle={room.summary}
         aside={
-          <div className="border-l-2 border-[#D6B265] pl-4 lg:border-r-2 lg:border-l-0 lg:pr-4 lg:pl-0 lg:text-right">
-            <p className="font-serif text-[34px] font-normal leading-none text-[#D6B265] tabular-nums">
+          <div className="border-l-2 border-[#E0AD5B] pl-4 lg:border-r-2 lg:border-l-0 lg:pr-4 lg:pl-0 lg:text-right">
+            <p className="font-serif text-[34px] font-normal leading-none text-[#E0AD5B] tabular-nums">
               {formatPrice(room.samplePriceUsd2Nights)}
             </p>
             <p className="mt-1.5 text-[12px] text-[#D0DCD4] tabular-nums">
@@ -175,7 +175,7 @@ export function RoomDetailPage() {
                   <dt className="text-muted">Air Conditioning</dt>
                   <dd className="text-right">
                     {room.hasAC === true ? (
-                      <span className="rounded-[2px] bg-[#17523B] px-2 py-0.5 text-[12px] font-semibold text-[#F5F1E8] dark:bg-[#2F8662]">
+                      <span className="rounded-[2px] bg-[#224B68] px-2 py-0.5 text-[12px] font-semibold text-[#FAF6F0] dark:bg-[#4C8AB5] dark:text-[#0D151E]">
                         A/C Included
                       </span>
                     ) : (
@@ -237,59 +237,59 @@ export function RoomDetailPage() {
           {/* Right Deep-Emerald Sticky Booking Summary */}
           <aside className="lg:col-span-4">
             <TiltCard maxTilt={2} sheen edgeGlow className="rounded-[2px] lg:sticky lg:top-28">
-              <div className="rounded-[2px] border-t-[3px] border-t-[#D6B265] bg-emerald-band p-7 text-[#F5F1E8] shadow-[0_24px_48px_-24px_rgba(11,18,15,0.5)]">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6B265]">
+              <div className="rounded-[2px] border-t-[3px] border-t-[#E0AD5B] bg-emerald-band p-7 text-[#F4EFE8] shadow-[0_24px_48px_-24px_rgba(11,18,25,0.5)]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E0AD5B]">
                   Sample 2-night rate
                 </p>
                 <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
-                  <span className="font-serif text-[40px] font-normal leading-none text-[#F5F1E8] tabular-nums">
+                  <span className="font-serif text-[40px] font-normal leading-none text-[#F4EFE8] tabular-nums">
                     {formatPrice(room.samplePriceUsd2Nights)}
                   </span>
-                  <span className="text-[13px] text-[#B9C6BE] tabular-nums">
+                  <span className="text-[13px] text-[#AEBCC9] tabular-nums">
                     (~{formatPrice(room.samplePricePerNightUsd)}/night)
                   </span>
                 </div>
 
                 {room.googleMapsNote && (
-                  <p className="mt-2 text-[12px] text-[#B9C6BE]">{room.googleMapsNote}</p>
+                  <p className="mt-2 text-[12px] text-[#AEBCC9]">{room.googleMapsNote}</p>
                 )}
 
-                <p className="mt-5 border-t border-white/15 pt-5 text-[12px] leading-relaxed text-[#D0DCD4] tabular-nums">
+                <p className="mt-5 border-t border-white/15 pt-5 text-[12px] leading-relaxed text-[#D4DCE3] tabular-nums">
                   {SAMPLE_RATE_WINDOW.shortRangeLabel} · 2 nights · taxes & charges included · rates vary by dates
                   {rateNote && (
-                    <span className="mt-1.5 block text-[#D6B265]">{rateNote}</span>
+                    <span className="mt-1.5 block text-[#E0AD5B]">{rateNote}</span>
                   )}
                 </p>
 
-                <p className="mt-3 text-[13px] leading-relaxed text-[#F5F1E8]/90">
+                <p className="mt-3 text-[13px] leading-relaxed text-[#F4EFE8]/90">
                   Free cancellation before 29 Dec 2026 on sample rates (varies by room and dates).
                 </p>
 
                 <div className="mt-7 flex flex-col gap-3">
                   <button
                     type="button"
-                    onClick={openDrawer}
-                    className="btn-shimmer inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#D6B265] px-5 text-[13px] font-semibold tracking-[0.04em] text-[#0B120F] transition-colors hover:bg-[#E3C47D]"
+                    onClick={() => openDrawer({ roomSlug: room.slug })}
+                    className="btn-shimmer inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#DC7254] px-5 text-[13px] font-semibold tracking-[0.04em] text-[#0D151E] transition-colors hover:bg-[#E88468]"
                   >
-                    Check dates & reserve
+                    Prepare Reservation Inquiry
                   </button>
 
                   <a
                     href={PROPERTY.phoneHref}
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[2px] border border-white/25 px-5 text-[14px] font-medium text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:text-[#D6B265]"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[2px] border border-white/25 px-5 text-[14px] font-medium text-[#F4EFE8] transition-colors hover:border-[#E0AD5B] hover:text-[#E0AD5B]"
                   >
-                    <Phone className="h-4 w-4 text-[#D6B265]" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#E0AD5B]" aria-hidden="true" />
                     <span className="tabular-nums">Call {PROPERTY.phoneDisplay}</span>
                   </a>
                 </div>
 
-                <div className="mt-6 space-y-3 border-t border-white/15 pt-5 text-[13px] leading-relaxed text-[#D0DCD4]">
+                <div className="mt-6 space-y-3 border-t border-white/15 pt-5 text-[13px] leading-relaxed text-[#D4DCE3]">
                   <p>
-                    <span className="font-semibold text-[#F5F1E8]">Payment:</span> Cash only on
+                    <span className="font-semibold text-[#F4EFE8]">Payment:</span> Cash only on
                     arrival. No prepayment or credit card required.
                   </p>
                   {room.hasAC !== true && (
-                    <p className="border-l-2 border-[#D97E5F] pl-3 text-[#F5F1E8]">
+                    <p className="border-l-2 border-[#DC7254] pl-3 text-[#F4EFE8]">
                       Check A/C availability before booking if air conditioning is required.
                     </p>
                   )}

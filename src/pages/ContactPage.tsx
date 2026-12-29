@@ -120,31 +120,31 @@ export function ContactPage() {
       <section className="mx-auto max-w-[1360px] px-6 py-16 sm:px-10 lg:px-14 lg:py-24">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <TiltCard maxTilt={2.5} sheen edgeGlow className="rounded-[2px] lg:col-span-7">
-            <div className="h-full rounded-[2px] bg-emerald-band p-7 text-[#F5F1E8] sm:p-9">
-              <h2 className="font-serif text-[30px] font-normal text-[#F5F1E8]">
+            <div className="h-full rounded-[2px] bg-emerald-band p-7 text-[#F4EFE8] sm:p-9">
+              <h2 className="font-serif text-[30px] font-normal text-[#F4EFE8]">
                 Direct contact details
               </h2>
 
               <dl className="mt-8 divide-y divide-white/15 border-y border-white/15">
                 <div className="py-6">
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B265]">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E0AD5B]">
                     Address
                   </dt>
                   <dd className="mt-2.5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
-                      <p className="text-[15px] text-[#F5F1E8]">{PROPERTY.address}</p>
-                      <p className="mt-1 text-[13px] text-[#B9C6BE]">
+                      <p className="text-[15px] text-[#F4EFE8]">{PROPERTY.address}</p>
+                      <p className="mt-1 text-[13px] text-[#AEBCC9]">
                         Plus Code: {PROPERTY.plusCode}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleCopy('address', PROPERTY.address)}
-                      className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 px-4 text-[12px] font-medium text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:text-[#D6B265]"
+                      className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 px-4 text-[12px] font-medium text-[#F4EFE8] transition-colors hover:border-[#E0AD5B] hover:text-[#E0AD5B]"
                     >
                       {copiedField === 'address' ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-[#D6B265]" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5 text-[#E0AD5B]" aria-hidden="true" />
                           Copied
                         </>
                       ) : (
@@ -158,24 +158,24 @@ export function ContactPage() {
                 </div>
 
                 <div className="py-6">
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B265]">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E0AD5B]">
                     Phone
                   </dt>
                   <dd className="mt-2.5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <a
                       href={PROPERTY.phoneHref}
-                      className="font-serif text-[26px] font-normal tabular-nums text-[#D6B265] transition-colors hover:text-[#F5F1E8]"
+                      className="font-serif text-[26px] font-normal tabular-nums text-[#E0AD5B] transition-colors hover:text-[#F4EFE8]"
                     >
                       {PROPERTY.phoneDisplay}
                     </a>
                     <button
                       type="button"
                       onClick={() => handleCopy('phone', PROPERTY.phoneDisplay)}
-                      className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 px-4 text-[12px] font-medium text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:text-[#D6B265]"
+                      className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 px-4 text-[12px] font-medium text-[#F4EFE8] transition-colors hover:border-[#E0AD5B] hover:text-[#E0AD5B]"
                     >
                       {copiedField === 'phone' ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-[#D6B265]" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5 text-[#E0AD5B]" aria-hidden="true" />
                           Copied
                         </>
                       ) : (
@@ -189,16 +189,16 @@ export function ContactPage() {
                 </div>
 
                 <div className="py-6">
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B265]">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E0AD5B]">
                     Languages spoken
                   </dt>
-                  <dd className="mt-2 text-[15px] text-[#F5F1E8]">
+                  <dd className="mt-2 text-[15px] text-[#F4EFE8]">
                     {PROPERTY.languages.join(', ')}
                   </dd>
                 </div>
               </dl>
 
-              <p className="mt-6 border-l-2 border-[#D97E5F] pl-4 text-[13px] leading-relaxed text-[#D0DCD4]">
+              <p className="mt-6 border-l-2 border-[#DC7254] pl-4 text-[13px] leading-relaxed text-[#D4DCE3]">
                 No official email address or WhatsApp number is publicly confirmed for Mount
                 View Inn yet. Use the phone line above or book through verified listing
                 platforms.
@@ -230,10 +230,10 @@ export function ContactPage() {
                     href={EXTERNAL_LINKS.bookingCom}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-11 items-center justify-between rounded-[2px] bg-[#17523B] px-5 text-[14px] font-medium text-[#F5F1E8] transition-colors hover:bg-[#133A2B]"
+                    className="flex h-11 items-center justify-between rounded-[2px] bg-[#224B68] px-5 text-[14px] font-medium text-[#FAF6F0] transition-colors hover:bg-[#162636]"
                   >
                     <span>Booking.com listing</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#D6B265]" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-[#E0AD5B]" aria-hidden="true" />
                   </a>
                   <a
                     href={EXTERNAL_LINKS.agoda}

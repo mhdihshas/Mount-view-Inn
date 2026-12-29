@@ -27,7 +27,7 @@ export function Layout({ children }: LayoutProps) {
       <BookingDrawer />
 
       {/* Mobile Sticky Quick Action Bar */}
-      <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-hairline bg-[#FBF8F3]/92 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden dark:bg-[#0B120F]/92">
+      <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-hairline bg-[#FAF6F0]/92 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden dark:bg-[#0D151E]/92">
         <div className="mx-auto flex max-w-[480px] items-center gap-2.5">
           <a
             href={PROPERTY.phoneHref}

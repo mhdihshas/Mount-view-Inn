@@ -13,7 +13,7 @@ export function KandyMarquee() {
 
   return (
     <div
-      className="marquee-wrap relative overflow-hidden border-y border-white/10 bg-emerald-band py-3.5 text-[#F5F1E8]"
+      className="marquee-wrap relative overflow-hidden border-y border-white/10 bg-emerald-band py-3.5 text-[#F4EFE8]"
       aria-label="Property highlights"
     >
       <div className="marquee-track flex items-center gap-10 whitespace-nowrap">
@@ -25,7 +25,7 @@ export function KandyMarquee() {
             <span>{item}</span>
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#D6B265]"
+              className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#E0AD5B]"
             />
           </span>
         ))}

@@ -25,35 +25,35 @@ export function PageHeaderBand({
   children,
 }: PageHeaderBandProps) {
   return (
-    <section className="theme-surface relative overflow-hidden bg-emerald-band pt-32 pb-14 text-[#F5F1E8] sm:pt-36 lg:pt-40 lg:pb-16">
+    <section className="theme-surface relative overflow-hidden bg-emerald-band pt-32 pb-14 text-[#F4EFE8] sm:pt-36 lg:pt-40 lg:pb-16">
       {/* Subtle warm radial glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(ellipse at 86% 12%, rgba(214, 178, 101, 0.16), transparent 48%), radial-gradient(ellipse at 10% 95%, rgba(184, 90, 60, 0.15), transparent 46%)',
+            'radial-gradient(ellipse at 86% 12%, rgba(224, 173, 91, 0.16), transparent 48%), radial-gradient(ellipse at 10% 95%, rgba(166, 67, 41, 0.18), transparent 46%)',
         }}
       />
 
       {/* Faint Kandy topographic contour SVG accent */}
-      <KandyContourArt className="absolute -right-24 -bottom-16 h-[320px] w-[540px] text-[#D6B265]/[0.11]" />
+      <KandyContourArt className="absolute -right-24 -bottom-16 h-[320px] w-[540px] text-[#E0AD5B]/[0.11]" />
 
       <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
         <nav
           aria-label="Breadcrumb"
-          className="mb-7 flex flex-wrap items-center gap-2 text-[12px] uppercase tracking-[0.14em] text-[#B9C6BE]"
+          className="mb-7 flex flex-wrap items-center gap-2 text-[12px] uppercase tracking-[0.14em] text-[#AEBCC9]"
         >
           {breadcrumbs.map((crumb, index) => {
             const isLast = index === breadcrumbs.length - 1;
             return (
               <span key={`${crumb.label}-${index}`} className="inline-flex items-center gap-2">
                 {crumb.to && !isLast ? (
-                  <Link to={crumb.to} className="transition-colors hover:text-[#D6B265]">
+                  <Link to={crumb.to} className="transition-colors hover:text-[#E0AD5B]">
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className={isLast ? 'text-[#F5F1E8]' : ''}>{crumb.label}</span>
+                  <span className={isLast ? 'text-[#F4EFE8]' : ''}>{crumb.label}</span>
                 )}
                 {!isLast && <span aria-hidden="true" className="opacity-45">/</span>}
               </span>
@@ -68,20 +68,20 @@ export function PageHeaderBand({
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.65, ease: LUXURY_EASE }}
-              className="mb-5 h-[2px] w-12 origin-left bg-[#D97E5F]"
+              className="mb-5 h-[2px] w-12 origin-left bg-[#DC7254]"
             />
             <MaskedHeading
               as="h1"
               immediate
               lines={[title]}
-              className="font-serif text-[38px] font-normal leading-[1.08] tracking-[-0.02em] text-[#F5F1E8] sm:text-[50px] lg:text-[56px]"
+              className="font-serif text-[38px] font-normal leading-[1.08] tracking-[-0.02em] text-[#F4EFE8] sm:text-[50px] lg:text-[56px]"
             />
             {subtitle && (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.14, ease: LUXURY_EASE }}
-                className="mt-5 text-[15px] leading-relaxed text-[#D0DCD4] sm:text-[16px]"
+                className="mt-5 text-[15px] leading-relaxed text-[#D4DCE3] sm:text-[16px]"
               >
                 {subtitle}
               </motion.div>

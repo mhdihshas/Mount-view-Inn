@@ -72,7 +72,7 @@ export function CustomCursor() {
       className="pointer-events-none fixed top-0 left-0 z-[90] flex items-center justify-center will-change-transform"
     >
       {label ? (
-        <span className="rounded-full bg-[#133A2B] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F5F1E8] shadow-lg ring-1 ring-[#D6B265]/50 dark:bg-[#D6B265] dark:text-[#0B120F]">
+        <span className="rounded-full bg-[#162636] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F4EFE8] shadow-lg ring-1 ring-[#E0AD5B]/50 dark:bg-[#E0AD5B] dark:text-[#0D151E]">
           {label}
         </span>
       ) : (

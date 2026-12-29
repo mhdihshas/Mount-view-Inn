@@ -19,22 +19,22 @@ export function CurrencyToggle({
 
   const containerClass =
     variant === 'sage'
-      ? 'border-[#AEC4B7] bg-[#EAF2EC]/90'
+      ? 'border-[#C7B49E] bg-[#F7EFE4]/90'
       : 'border-hairline bg-surface/70';
 
   const activePillClass =
     variant === 'sage'
-      ? 'bg-[#133A2B]'
-      : 'bg-[#133A2B] dark:bg-[#D6B265]';
+      ? 'bg-[#162636]'
+      : 'bg-[#162636] dark:bg-[#E0AD5B]';
 
   const activeTextClass =
     variant === 'sage'
-      ? 'text-[#F5F1E8]'
-      : 'text-[#F5F1E8] dark:text-[#0B120F]';
+      ? 'text-[#FAF6F0]'
+      : 'text-[#FAF6F0] dark:text-[#0D151E]';
 
   const inactiveTextClass =
     variant === 'sage'
-      ? 'text-[#3E5449] hover:text-[#11241C]'
+      ? 'text-[#4A3C30] hover:text-[#1A242E]'
       : 'text-muted hover:text-ink';
 
   return (
