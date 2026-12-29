@@ -8,20 +8,20 @@ import {
   SAMPLE_RATE_WINDOW,
 } from '../data/hotel';
 import { useBookingDrawer } from '../context/BookingDrawerContext';
+import { useCurrency } from '../context/CurrencyContext';
+import { addDaysIso, getDefaultStayDates } from '../lib/dates';
 import { LUXURY_EASE } from './MotionPrimitives';
-
-function addDaysIso(isoDate: string, days: number): string {
-  const date = new Date(`${isoDate}T00:00:00Z`);
-  if (Number.isNaN(date.getTime())) return SAMPLE_RATE_WINDOW.checkOutIso;
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
-}
 
 export function BookingDrawer() {
   const { isOpen, closeDrawer } = useBookingDrawer();
-  const [checkIn, setCheckIn] = useState<string>(SAMPLE_RATE_WINDOW.checkInIso);
-  const [checkOut, setCheckOut] = useState<string>(SAMPLE_RATE_WINDOW.checkOutIso);
+  const { formatPrice, formatRateNote } = useCurrency();
+  const rateNote = formatRateNote();
+
+  const [defaults] = useState(() => getDefaultStayDates());
+  const [checkIn, setCheckIn] = useState<string>(defaults.checkIn);
+  const [checkOut, setCheckOut] = useState<string>(defaults.checkOut);
   const [adults, setAdults] = useState<number>(2);
+  const [dateHint, setDateHint] = useState<string>('');
 
   useEffect(() => {
     if (!isOpen) return;
@@ -41,15 +41,29 @@ export function BookingDrawer() {
   function handleCheckInChange(nextCheckIn: string) {
     setCheckIn(nextCheckIn);
     if (nextCheckIn && checkOut <= nextCheckIn) {
-      setCheckOut(addDaysIso(nextCheckIn, 2));
+      setCheckOut(addDaysIso(nextCheckIn, 1));
+      setDateHint('Check-out adjusted to at least 1 night after check-in.');
+    } else {
+      setDateHint('');
+    }
+  }
+
+  function handleCheckOutChange(nextCheckOut: string) {
+    if (nextCheckOut && nextCheckOut <= checkIn) {
+      setCheckOut(addDaysIso(checkIn, 1));
+      setDateHint('Check-out must be after check-in.');
+    } else {
+      setCheckOut(nextCheckOut);
+      setDateHint('');
     }
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const safeCheckOut = checkOut > checkIn ? checkOut : addDaysIso(checkIn, 2);
+    const safeCheckIn = checkIn < defaults.todayStr ? defaults.todayStr : checkIn;
+    const safeCheckOut = checkOut > safeCheckIn ? checkOut : addDaysIso(safeCheckIn, 1);
     const url = buildBookingUrl({
-      checkIn,
+      checkIn: safeCheckIn,
       checkOut: safeCheckOut,
       adults,
     });
@@ -61,6 +75,7 @@ export function BookingDrawer() {
       {isOpen && (
         <div
           className="fixed inset-0 z-50 flex justify-end"
+          style={{ perspective: '1400px' }}
           role="dialog"
           aria-modal="true"
           aria-label="Check availability and reserve"
@@ -77,11 +92,12 @@ export function BookingDrawer() {
 
           {/* Slide-over panel */}
           <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ duration: 0.4, ease: LUXURY_EASE }}
-            className="theme-surface relative flex h-full w-full max-w-[440px] flex-col justify-between overflow-y-auto border-l border-hairline bg-surface px-7 py-8 sm:px-9"
+            initial={{ x: '100%', rotateY: -4, opacity: 0.92 }}
+            animate={{ x: 0, rotateY: 0, opacity: 1 }}
+            exit={{ x: '100%', rotateY: -3, opacity: 0.92 }}
+            transition={{ duration: 0.42, ease: LUXURY_EASE }}
+            style={{ transformOrigin: 'right center' }}
+            className="theme-surface relative flex h-full w-full max-w-[440px] flex-col justify-between overflow-y-auto border-l border-hairline bg-surface px-7 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] will-change-transform sm:px-9"
           >
             <div>
               <div className="flex items-start justify-between gap-4 border-b border-hairline pb-6">
@@ -113,9 +129,10 @@ export function BookingDrawer() {
                     type="date"
                     name="checkin"
                     value={checkIn}
+                    min={defaults.todayStr}
                     onChange={(e) => handleCheckInChange(e.target.value)}
                     required
-                    className="mt-2 w-full border-b border-strong bg-transparent pb-2.5 text-[15px] font-medium text-ink transition-colors focus:border-gold focus:outline-none"
+                    className="mt-2 w-full border-b border-strong bg-transparent pb-2.5 text-base font-medium text-ink transition-colors focus:border-gold focus:outline-none sm:text-[15px]"
                   />
                 </label>
 
@@ -128,11 +145,17 @@ export function BookingDrawer() {
                     name="checkout"
                     value={checkOut}
                     min={addDaysIso(checkIn, 1)}
-                    onChange={(e) => setCheckOut(e.target.value)}
+                    onChange={(e) => handleCheckOutChange(e.target.value)}
                     required
-                    className="mt-2 w-full border-b border-strong bg-transparent pb-2.5 text-[15px] font-medium text-ink transition-colors focus:border-gold focus:outline-none"
+                    className="mt-2 w-full border-b border-strong bg-transparent pb-2.5 text-base font-medium text-ink transition-colors focus:border-gold focus:outline-none sm:text-[15px]"
                   />
                 </label>
+
+                {dateHint && (
+                  <p className="text-[12px] text-terracotta dark:text-gold" role="status">
+                    {dateHint}
+                  </p>
+                )}
 
                 <label className="block">
                   <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted">
@@ -142,7 +165,7 @@ export function BookingDrawer() {
                     name="adults"
                     value={adults}
                     onChange={(e) => setAdults(Number(e.target.value))}
-                    className="mt-2 w-full cursor-pointer border-b border-strong bg-transparent pb-2.5 text-[15px] font-medium text-ink transition-colors focus:border-gold focus:outline-none"
+                    className="mt-2 w-full cursor-pointer border-b border-strong bg-transparent pb-2.5 text-base font-medium text-ink transition-colors focus:border-gold focus:outline-none sm:text-[15px]"
                   >
                     <option value={1} className="bg-surface text-ink">1 adult</option>
                     <option value={2} className="bg-surface text-ink">2 adults</option>
@@ -166,8 +189,12 @@ export function BookingDrawer() {
                 <p>
                   <span className="font-medium text-ink">Sample rate window:</span>{' '}
                   <span className="tabular-nums">{SAMPLE_RATE_WINDOW.shortRangeLabel}</span> · 2
-                  nights from <span className="tabular-nums text-ink">US$20</span> (taxes &
+                  nights from{' '}
+                  <span className="tabular-nums text-ink">{formatPrice(20)}</span> (taxes &
                   charges included; rates vary by dates).
+                  {rateNote && (
+                    <span className="mt-1 block text-[12px] text-gold">{rateNote}</span>
+                  )}
                 </p>
                 <p>
                   <span className="font-medium text-ink">Payment:</span> Cash only at the

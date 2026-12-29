@@ -1,1 +1,0 @@
-import{j as e,m as a,L as n}from"./index-CRd35Z6p.js";function s({children:i,className:t="",delay:o=0}){return e.jsx(a.div,{initial:{opacity:0,y:18},whileInView:{opacity:1,y:0},viewport:{once:!0,amount:"some"},transition:{duration:.55,delay:o,ease:n},className:t,children:i})}export{s as R};

@@ -1,10 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Phone,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Phone } from 'lucide-react';
 import {
   HOUSE_RULES,
   IMAGES,
@@ -13,8 +8,11 @@ import {
   SAMPLE_RATE_WINDOW,
 } from '../data/hotel';
 import { useBookingDrawer } from '../context/BookingDrawerContext';
+import { useCurrency } from '../context/CurrencyContext';
 import { PageHeaderBand } from '../components/PageHeaderBand';
 import { Reveal } from '../components/Reveal';
+import { DepthReveal, TiltCard } from '../components/SpatialPrimitives';
+import { ShutterImage } from '../components/ShutterImage';
 
 const SUPPORTING_PHOTOS = [
   {
@@ -37,6 +35,8 @@ const SUPPORTING_PHOTOS = [
 export function RoomDetailPage() {
   const { slug } = useParams();
   const { openDrawer } = useBookingDrawer();
+  const { formatPrice, formatRateNote } = useCurrency();
+  const rateNote = formatRateNote();
   const room = ROOMS.find((item) => item.slug === slug);
 
   if (!room) {
@@ -72,12 +72,11 @@ export function RoomDetailPage() {
     ['Check-in', 'Check-out', 'Payment', 'Pets', 'Cots & Extra Beds'].includes(rule.label)
   );
 
+  // All 6 room images on disk are landscape (1.33 - 1.87 ratio)
   const mainImageFrameClass =
-    room.image.orientation === 'portrait'
-      ? 'aspect-[3/4] max-w-[460px]'
-      : room.image.width / room.image.height > 1.6
-        ? 'aspect-[16/9]'
-        : 'aspect-[4/3]';
+    room.slug === 'family-room' || room.slug === 'budget-single-room'
+      ? 'aspect-[16/9]'
+      : 'aspect-[4/3]';
 
   return (
     <div className="bg-page">
@@ -90,12 +89,12 @@ export function RoomDetailPage() {
         title={room.name}
         subtitle={room.summary}
         aside={
-          <div className="border-l border-gold/60 pl-4 lg:border-l-0 lg:border-r lg:pr-4 lg:pl-0 lg:text-right">
-            <p className="font-serif text-[34px] font-normal leading-none text-gold tabular-nums">
-              US${room.samplePriceUsd2Nights}
+          <div className="border-l-2 border-[#D6B265] pl-4 lg:border-r-2 lg:border-l-0 lg:pr-4 lg:pl-0 lg:text-right">
+            <p className="font-serif text-[34px] font-normal leading-none text-[#D6B265] tabular-nums">
+              {formatPrice(room.samplePriceUsd2Nights)}
             </p>
-            <p className="mt-1.5 text-[12px] text-muted tabular-nums">
-              2 nights sample (~US${room.samplePricePerNightUsd}/night)
+            <p className="mt-1.5 text-[12px] text-[#D0DCD4] tabular-nums">
+              2 nights sample (~{formatPrice(room.samplePricePerNightUsd)}/night)
             </p>
           </div>
         }
@@ -103,56 +102,59 @@ export function RoomDetailPage() {
 
       <div className="mx-auto max-w-[1360px] px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-          {/* Left Main Content */}
           <div className="lg:col-span-8">
             <figure>
-              <div className={`${mainImageFrameClass} overflow-hidden bg-photo-mat`}>
-                <img
-                  src={room.image.src}
-                  alt={room.image.alt}
-                  width={room.image.width}
-                  height={room.image.height}
-                  fetchPriority="high"
-                  className="h-full w-full object-cover object-center contrast-[1.04] brightness-[0.95] dark:brightness-[0.88]"
-                />
-              </div>
+              <ShutterImage
+                src={room.image.src}
+                alt={room.image.alt}
+                width={room.image.width}
+                height={room.image.height}
+                immediate
+                loading="eager"
+                fetchPriority="high"
+                className={`${mainImageFrameClass} rounded-[10px] bg-photo-mat shadow-[0_20px_42px_-26px_rgba(11,18,15,0.45)]`}
+                imgClassName="h-full w-full object-cover object-center contrast-[1.06] saturate-[1.06]"
+              />
               <figcaption className="mt-3 text-[12px] text-muted">
                 Listed photo for {room.name}.
               </figcaption>
             </figure>
 
-            {/* Supporting Reference Photos */}
             <section className="mt-12 border-t border-hairline pt-8" aria-label="Property reference photos">
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta">
                 Shared & property reference photos
               </h2>
               <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-3">
-                {SUPPORTING_PHOTOS.map((photo) => (
-                  <figure key={photo.src}>
-                    <div className="aspect-[4/3] overflow-hidden bg-photo-mat">
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        width={photo.width}
-                        height={photo.height}
-                        loading="lazy"
-                        className={`h-full w-full contrast-[1.04] brightness-[0.95] dark:brightness-[0.86] ${
-                          photo.cropTerrace
-                            ? 'origin-top-left scale-[1.24] object-cover object-[18%_28%]'
-                            : 'object-cover object-center'
-                        }`}
-                      />
-                    </div>
-                    <figcaption className="mt-2.5 text-[12px] text-muted">
-                      {photo.label}
-                    </figcaption>
-                  </figure>
+                {SUPPORTING_PHOTOS.map((photo, idx) => (
+                  <DepthReveal key={photo.src} delay={idx * 0.05}>
+                    <TiltCard maxTilt={2.5} sheen>
+                      <figure>
+                        <div className="aspect-[4/3] overflow-hidden rounded-[2px] bg-photo-mat">
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            width={photo.width}
+                            height={photo.height}
+                            loading="lazy"
+                            className={`h-full w-full contrast-[1.05] saturate-[1.06] ${
+                              photo.cropTerrace
+                                ? 'origin-top-left scale-[1.24] object-cover object-[18%_28%]'
+                                : 'object-cover object-center'
+                            }`}
+                          />
+                        </div>
+                        <figcaption className="mt-2.5 text-[12px] text-muted">
+                          {photo.label}
+                        </figcaption>
+                      </figure>
+                    </TiltCard>
+                  </DepthReveal>
                 ))}
               </div>
             </section>
 
-            {/* Spec Matrix */}
-            <section className="mt-14 border-t border-hairline pt-10">
+            {/* Warm Sand Spec Highlights */}
+            <section className="mt-14 rounded-[2px] bg-sand p-7 sm:p-9">
               <h2 className="font-serif text-[30px] font-normal text-ink">Specifications</h2>
               <dl className="mt-6 grid grid-cols-1 border-y border-hairline text-[14px] sm:grid-cols-2 sm:gap-x-12">
                 <div className="flex justify-between gap-4 border-b border-hairline py-4">
@@ -171,23 +173,27 @@ export function RoomDetailPage() {
                 </div>
                 <div className="flex justify-between gap-4 border-b border-hairline py-4">
                   <dt className="text-muted">Air Conditioning</dt>
-                  <dd
-                    className={`text-right ${
-                      room.hasAC === true ? 'font-medium text-gold' : 'text-muted'
-                    }`}
-                  >
-                    {room.hasAC === true ? 'A/C included' : 'Not listed — confirm'}
+                  <dd className="text-right">
+                    {room.hasAC === true ? (
+                      <span className="rounded-[2px] bg-[#17523B] px-2 py-0.5 text-[12px] font-semibold text-[#F5F1E8] dark:bg-[#2F8662]">
+                        A/C Included
+                      </span>
+                    ) : (
+                      <span className="rounded-[2px] bg-[var(--badge-amber-bg)] px-2 py-0.5 text-[12px] font-semibold text-[var(--badge-amber-fg)]">
+                        Confirm A/C
+                      </span>
+                    )}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-hairline py-4">
                   <dt className="text-muted">Private Kitchen</dt>
-                  <dd className="font-medium text-ink">
+                  <dd className="font-medium text-accent-emerald dark:text-gold">
                     {room.features.includes('Private kitchen') ? 'Included' : 'Not listed'}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-hairline py-4">
                   <dt className="text-muted">Ensuite Bathroom</dt>
-                  <dd className="font-medium text-ink">
+                  <dd className="font-medium text-accent-emerald dark:text-gold">
                     {room.features.includes('Ensuite bathroom') ? 'Included' : 'Not listed'}
                   </dd>
                 </div>
@@ -198,20 +204,18 @@ export function RoomDetailPage() {
               </dl>
             </section>
 
-            {/* Included Features */}
             <section className="mt-12">
               <h2 className="font-serif text-[30px] font-normal text-ink">Included features</h2>
               <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                 {room.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2.5 text-[14px] text-ink">
-                    <Check className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                    <Check className="h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
                     <span>{feature}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            {/* Compact House Rules */}
             <section className="mt-14 border-t border-hairline pt-10">
               <h2 className="font-serif text-[30px] font-normal text-ink">Good to know</h2>
               <dl className="mt-6 divide-y divide-hairline border-y border-hairline text-[14px]">
@@ -230,73 +234,80 @@ export function RoomDetailPage() {
             </section>
           </div>
 
-          {/* Right Quiet Sticky Booking Summary */}
+          {/* Right Deep-Emerald Sticky Booking Summary */}
           <aside className="lg:col-span-4">
-            <div className="border-t border-gold pt-6 lg:sticky lg:top-28">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
-                Sample 2-night rate
-              </p>
-              <div className="mt-3 flex items-baseline gap-2.5">
-                <span className="font-serif text-[42px] font-normal leading-none text-gold tabular-nums">
-                  US${room.samplePriceUsd2Nights}
-                </span>
-                <span className="text-[13px] text-muted tabular-nums">
-                  (~US${room.samplePricePerNightUsd}/night)
-                </span>
-              </div>
-
-              {room.googleMapsNote && (
-                <p className="mt-2 text-[12px] text-muted">{room.googleMapsNote}</p>
-              )}
-
-              <p className="mt-5 border-t border-hairline pt-5 text-[12px] leading-relaxed text-muted tabular-nums">
-                {SAMPLE_RATE_WINDOW.shortRangeLabel} · 2 nights · taxes & charges included · rates vary by dates
-              </p>
-
-              <p className="mt-3 text-[13px] leading-relaxed text-ink">
-                Free cancellation before 29 Dec 2026 on sample rates (varies by room and dates).
-              </p>
-
-              <div className="mt-7 flex flex-col gap-3">
-                <button
-                  type="button"
-                  onClick={openDrawer}
-                  className="btn-shimmer inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-cta px-5 text-[13px] font-semibold tracking-[0.04em] text-cta-fg transition-colors hover:bg-cta-hover"
-                >
-                  Check dates & reserve
-                </button>
-
-                <a
-                  href={PROPERTY.phoneHref}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[2px] border border-hairline px-5 text-[14px] font-medium text-ink transition-colors hover:border-gold hover:text-gold"
-                >
-                  <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-                  <span className="tabular-nums">Call {PROPERTY.phoneDisplay}</span>
-                </a>
-              </div>
-
-              <div className="mt-6 space-y-3 border-t border-hairline pt-5 text-[13px] leading-relaxed text-muted">
-                <p>
-                  <span className="font-medium text-ink">Payment:</span> Cash only on arrival.
-                  No prepayment or credit card required.
+            <TiltCard maxTilt={2} sheen edgeGlow className="rounded-[2px] lg:sticky lg:top-28">
+              <div className="rounded-[2px] border-t-[3px] border-t-[#D6B265] bg-emerald-band p-7 text-[#F5F1E8] shadow-[0_24px_48px_-24px_rgba(11,18,15,0.5)]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6B265]">
+                  Sample 2-night rate
                 </p>
-                {room.hasAC !== true && (
-                  <p className="border-l border-clay pl-3 text-ink">
-                    Check A/C availability before booking if air conditioning is required.
-                  </p>
+                <div className="mt-3 flex flex-wrap items-baseline gap-2.5">
+                  <span className="font-serif text-[40px] font-normal leading-none text-[#F5F1E8] tabular-nums">
+                    {formatPrice(room.samplePriceUsd2Nights)}
+                  </span>
+                  <span className="text-[13px] text-[#B9C6BE] tabular-nums">
+                    (~{formatPrice(room.samplePricePerNightUsd)}/night)
+                  </span>
+                </div>
+
+                {room.googleMapsNote && (
+                  <p className="mt-2 text-[12px] text-[#B9C6BE]">{room.googleMapsNote}</p>
                 )}
+
+                <p className="mt-5 border-t border-white/15 pt-5 text-[12px] leading-relaxed text-[#D0DCD4] tabular-nums">
+                  {SAMPLE_RATE_WINDOW.shortRangeLabel} · 2 nights · taxes & charges included · rates vary by dates
+                  {rateNote && (
+                    <span className="mt-1.5 block text-[#D6B265]">{rateNote}</span>
+                  )}
+                </p>
+
+                <p className="mt-3 text-[13px] leading-relaxed text-[#F5F1E8]/90">
+                  Free cancellation before 29 Dec 2026 on sample rates (varies by room and dates).
+                </p>
+
+                <div className="mt-7 flex flex-col gap-3">
+                  <button
+                    type="button"
+                    onClick={openDrawer}
+                    className="btn-shimmer inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-[#D6B265] px-5 text-[13px] font-semibold tracking-[0.04em] text-[#0B120F] transition-colors hover:bg-[#E3C47D]"
+                  >
+                    Check dates & reserve
+                  </button>
+
+                  <a
+                    href={PROPERTY.phoneHref}
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[2px] border border-white/25 px-5 text-[14px] font-medium text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:text-[#D6B265]"
+                  >
+                    <Phone className="h-4 w-4 text-[#D6B265]" aria-hidden="true" />
+                    <span className="tabular-nums">Call {PROPERTY.phoneDisplay}</span>
+                  </a>
+                </div>
+
+                <div className="mt-6 space-y-3 border-t border-white/15 pt-5 text-[13px] leading-relaxed text-[#D0DCD4]">
+                  <p>
+                    <span className="font-semibold text-[#F5F1E8]">Payment:</span> Cash only on
+                    arrival. No prepayment or credit card required.
+                  </p>
+                  {room.hasAC !== true && (
+                    <p className="border-l-2 border-[#D97E5F] pl-3 text-[#F5F1E8]">
+                      Check A/C availability before booking if air conditioning is required.
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
+            </TiltCard>
           </aside>
         </div>
+      </div>
 
-        {/* Other Rooms */}
-        <section className="mt-24 border-t border-hairline pt-14">
+      {/* Botanical Sage "Other Rooms" Band */}
+      <section className="theme-surface border-t border-hairline bg-botanical py-16 lg:py-24">
+        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="font-serif text-[30px] font-normal text-ink">Other rooms</h2>
             <Link
               to="/rooms"
-              className="group inline-flex items-center gap-1.5 text-[13px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:text-gold"
+              className="group inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-emerald transition-colors hover:text-terracotta dark:text-gold"
             >
               View all 6 rooms
               <ArrowRight
@@ -307,51 +318,44 @@ export function RoomDetailPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {otherRooms.map((item, idx) => {
-              const isPortrait = item.image.orientation === 'portrait';
-              return (
-                <Reveal key={item.slug} delay={idx * 0.05}>
-                  <article className="group flex flex-col">
-                    <Link
-                      to={`/rooms/${item.slug}`}
-                      className={`block aspect-[4/3] overflow-hidden bg-photo-mat ${
-                        isPortrait ? 'p-3' : ''
-                      }`}
-                    >
-                      <img
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        width={item.image.width}
-                        height={item.image.height}
-                        loading="lazy"
-                        className={`h-full w-full contrast-[1.04] brightness-[0.95] transition-transform duration-700 ease-out group-hover:scale-[1.04] dark:brightness-[0.88] ${
-                          isPortrait ? 'object-contain' : 'object-cover object-center'
-                        }`}
-                      />
-                    </Link>
-                    <div className="mt-4 flex items-baseline justify-between gap-3 border-b border-hairline pb-3">
-                      <h3 className="font-serif text-[20px] font-normal text-ink">
-                        <Link
-                          to={`/rooms/${item.slug}`}
-                          className="transition-colors hover:text-gold"
-                        >
-                          {item.name}
-                        </Link>
-                      </h3>
-                      <span className="shrink-0 font-serif text-[18px] tabular-nums text-gold">
-                        US${item.samplePriceUsd2Nights}
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-[13px] text-muted tabular-nums">
-                      Max {item.maxGuests} · {item.sizeSqm ? `${item.sizeSqm} m²` : 'Not specified'}
-                    </p>
-                  </article>
-                </Reveal>
-              );
-            })}
+            {otherRooms.map((item, idx) => (
+              <Reveal key={item.slug} delay={idx * 0.05}>
+                <article className="group flex flex-col">
+                  <Link
+                    to={`/rooms/${item.slug}`}
+                    className="block aspect-[4/3] overflow-hidden rounded-[2px] bg-photo-mat"
+                  >
+                    <img
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      width={item.image.width}
+                      height={item.image.height}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center contrast-[1.05] saturate-[1.06] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </Link>
+                  <div className="mt-4 flex items-baseline justify-between gap-3 border-b border-hairline pb-3">
+                    <h3 className="font-serif text-[20px] font-medium text-ink">
+                      <Link
+                        to={`/rooms/${item.slug}`}
+                        className="transition-colors hover:text-terracotta"
+                      >
+                        {item.name}
+                      </Link>
+                    </h3>
+                    <span className="shrink-0 font-serif text-[18px] font-medium tabular-nums text-accent-emerald dark:text-gold">
+                      {formatPrice(item.samplePriceUsd2Nights)}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-[13px] text-muted tabular-nums">
+                    Max {item.maxGuests} · {item.sizeSqm ? `${item.sizeSqm} m²` : 'Not specified'}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

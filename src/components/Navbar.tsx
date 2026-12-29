@@ -5,34 +5,25 @@ import { Menu, Phone, X } from 'lucide-react';
 import { PROPERTY } from '../data/hotel';
 import { useBookingDrawer } from '../context/BookingDrawerContext';
 import { ThemeToggle } from './ThemeToggle';
+import { CurrencyToggle } from './CurrencyToggle';
 import { LUXURY_EASE } from './MotionPrimitives';
+import { MagneticControl } from './SpatialPrimitives';
 
 const NAV_ITEMS = [
   { label: 'Rooms', to: '/rooms' },
   { label: 'Facilities', to: '/facilities' },
   { label: 'Location', to: '/location' },
-  { label: 'Reviews', to: '/reviews' },
   { label: 'Contact', to: '/contact' },
 ] as const;
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const { openDrawer } = useBookingDrawer();
-
-  const isHome = pathname === '/';
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -44,28 +35,22 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`fixed top-0 right-0 left-0 z-40 transition-all duration-500 ease-out ${
-        scrolled || mobileOpen || !isHome
-          ? 'border-b border-hairline bg-[var(--nav-scrolled-bg)] backdrop-blur-md'
-          : 'border-b border-transparent bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-[78px] max-w-[1360px] items-center justify-between px-6 sm:px-10 lg:px-14">
+    <header className="fixed top-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-6xl -translate-x-1/2 md:top-4">
+      <div className="theme-surface flex h-14 items-center justify-between rounded-full border border-[#133A2B]/12 bg-[#FBF8F3]/90 px-5 shadow-[0_12px_36px_-18px_rgba(11,18,15,0.28)] backdrop-blur-xl md:h-16 md:px-6 dark:border-[#F5F1E8]/12 dark:bg-[#0E1814]/88 dark:shadow-[0_14px_40px_-18px_rgba(0,0,0,0.65)]">
         <Link
           to="/"
-          className="group flex flex-col leading-none focus-visible:rounded-[2px]"
+          className="group flex items-baseline gap-2.5 whitespace-nowrap leading-none focus-visible:rounded-full"
           aria-label="Mount View Inn Home"
         >
-          <span className="font-serif text-[21px] font-medium tracking-[-0.015em] text-ink transition-colors group-hover:text-gold sm:text-[23px]">
+          <span className="font-serif text-[18px] font-medium tracking-[-0.015em] text-ink transition-colors group-hover:text-terracotta sm:text-[20px]">
             {PROPERTY.name}
           </span>
-          <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.26em] text-muted">
+          <span className="hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-terracotta sm:inline">
             Kandy
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
           {NAV_ITEMS.map((item) => {
             const isActive =
               pathname === item.to ||
@@ -75,7 +60,7 @@ export function Navbar() {
               <NavLink
                 key={item.to}
                 to={item.to}
-                className={`relative whitespace-nowrap py-2 text-[13px] font-medium tracking-[0.02em] transition-colors ${
+                className={`relative whitespace-nowrap py-1.5 text-[13px] font-medium tracking-[0.015em] transition-colors ${
                   isActive ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -85,7 +70,7 @@ export function Navbar() {
                     layoutId="nav-indicator"
                     transition={{ duration: 0.35, ease: LUXURY_EASE }}
                     aria-hidden="true"
-                    className="absolute right-0 bottom-0 left-0 h-px bg-gold"
+                    className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-terracotta dark:bg-gold"
                   />
                 )}
               </NavLink>
@@ -93,23 +78,26 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <CurrencyToggle layoutId="currency-pill-nav" />
           <ThemeToggle />
-          <button
-            type="button"
-            onClick={openDrawer}
-            className="inline-flex h-9 cursor-pointer items-center rounded-[2px] border border-strong px-5 text-[12px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-gold hover:text-gold"
-          >
-            Book Stay
-          </button>
+          <MagneticControl strength={3.5}>
+            <button
+              type="button"
+              onClick={openDrawer}
+              className="btn-shimmer inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-full bg-cta px-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-cta-fg transition-colors hover:bg-cta-hover"
+            >
+              Book Stay
+            </button>
+          </MagneticControl>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:text-gold"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:text-terracotta"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -127,16 +115,13 @@ export function Navbar() {
         {mobileOpen && (
           <motion.div
             id="mobile-navigation-drawer"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: LUXURY_EASE }}
-            className="overflow-hidden border-t border-hairline bg-surface lg:hidden"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.26, ease: LUXURY_EASE }}
+            className="mt-2.5 max-h-[calc(100svh-5.25rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#133A2B]/12 bg-[#FBF8F3]/95 p-5 shadow-2xl backdrop-blur-xl lg:hidden dark:border-[#F5F1E8]/12 dark:bg-[#0E1814]/95"
           >
-            <nav
-              className="mx-auto flex max-w-[1360px] flex-col px-6 py-6 sm:px-10"
-              aria-label="Mobile"
-            >
+            <nav className="flex flex-col" aria-label="Mobile">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   pathname === item.to ||
@@ -145,31 +130,44 @@ export function Navbar() {
                   <NavLink
                     key={item.to}
                     to={item.to}
-                    className={`flex items-center justify-between border-b border-hairline py-4 font-serif text-[22px] font-normal transition-colors ${
-                      isActive ? 'text-gold' : 'text-ink hover:text-gold'
+                    className={`flex items-center justify-between border-b border-hairline py-3.5 font-serif text-[21px] font-normal transition-colors ${
+                      isActive ? 'text-terracotta dark:text-gold' : 'text-ink hover:text-terracotta'
                     }`}
                   >
                     <span>{item.label}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-terracotta dark:bg-gold"
+                      />
+                    )}
                   </NavLink>
                 );
               })}
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-5 flex items-center justify-between border-b border-hairline pb-4">
+                <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
+                  Display Currency
+                </span>
+                <CurrencyToggle layoutId="currency-pill-mobile" />
+              </div>
+
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileOpen(false);
                     openDrawer();
                   }}
-                  className="btn-shimmer inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-[2px] bg-cta px-5 text-[13px] font-semibold tracking-[0.04em] text-cta-fg transition-colors hover:bg-cta-hover"
+                  className="btn-shimmer inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-full bg-cta px-5 text-[13px] font-semibold tracking-[0.04em] text-cta-fg transition-colors hover:bg-cta-hover"
                 >
                   Book Stay
                 </button>
                 <a
                   href={PROPERTY.phoneHref}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-[2px] border border-hairline px-5 text-[14px] font-medium text-ink transition-colors hover:border-gold hover:text-gold"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-hairline px-5 text-[14px] font-medium text-ink transition-colors hover:border-terracotta hover:text-terracotta"
                 >
-                  <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-terracotta" aria-hidden="true" />
                   <span className="tabular-nums">{PROPERTY.phoneDisplay}</span>
                 </a>
               </div>

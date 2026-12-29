@@ -17,7 +17,7 @@ export function ThemeToggle({ className = '' }: ThemeToggleProps) {
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink/80 transition-colors hover:text-gold ${className}`}
+      className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-ink/80 transition-colors hover:text-gold lg:h-9 lg:w-9 ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (

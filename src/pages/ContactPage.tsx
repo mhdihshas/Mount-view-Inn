@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Plus } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Baby,
+  Check,
+  Clock,
+  Copy,
+  PawPrint,
+  Plus,
+  UtensilsCrossed,
+  Wallet,
+} from 'lucide-react';
 import {
   EXTERNAL_LINKS,
   HOUSE_RULES,
@@ -10,6 +20,7 @@ import {
 import { useBookingDrawer } from '../context/BookingDrawerContext';
 import { PageHeaderBand } from '../components/PageHeaderBand';
 import { LUXURY_EASE } from '../components/MotionPrimitives';
+import { TiltCard } from '../components/SpatialPrimitives';
 
 interface FaqItem {
   question: string;
@@ -59,6 +70,15 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+function getPolicyIcon(label: string) {
+  if (label.includes('Check-')) return Clock;
+  if (label.includes('Payment') || label.includes('Cancellation')) return Wallet;
+  if (label.includes('Children') || label.includes('Cots')) return Baby;
+  if (label.includes('Pets')) return PawPrint;
+  if (label.includes('Breakfast')) return UtensilsCrossed;
+  return Clock;
+}
+
 async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text);
@@ -96,151 +116,161 @@ export function ContactPage() {
         subtitle="Direct phone line, street address, booking channels, property rules, and quick answers before you arrive."
       />
 
-      {/* Contact Details + Booking Channels */}
+      {/* Deep Emerald Direct Contact + Crisp Booking Channels */}
       <section className="mx-auto max-w-[1360px] px-6 py-16 sm:px-10 lg:px-14 lg:py-24">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h2 className="font-serif text-[30px] font-normal text-ink">
-              Direct contact details
-            </h2>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <TiltCard maxTilt={2.5} sheen edgeGlow className="rounded-[2px] lg:col-span-7">
+            <div className="h-full rounded-[2px] bg-emerald-band p-7 text-[#F5F1E8] sm:p-9">
+              <h2 className="font-serif text-[30px] font-normal text-[#F5F1E8]">
+                Direct contact details
+              </h2>
 
-            <dl className="mt-8 divide-y divide-hairline border-y border-hairline">
-              <div className="py-6">
-                <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
-                  Address
-                </dt>
-                <dd className="mt-2.5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                  <div>
-                    <p className="text-[15px] text-ink">{PROPERTY.address}</p>
-                    <p className="mt-1 text-[13px] text-muted">Plus Code: {PROPERTY.plusCode}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy('address', PROPERTY.address)}
-                    className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-hairline px-4 text-[12px] font-medium text-ink transition-colors hover:border-gold hover:text-gold"
-                  >
-                    {copiedField === 'address' ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        Copy
-                      </>
-                    )}
-                  </button>
-                </dd>
-              </div>
+              <dl className="mt-8 divide-y divide-white/15 border-y border-white/15">
+                <div className="py-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B265]">
+                    Address
+                  </dt>
+                  <dd className="mt-2.5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div>
+                      <p className="text-[15px] text-[#F5F1E8]">{PROPERTY.address}</p>
+                      <p className="mt-1 text-[13px] text-[#B9C6BE]">
+                        Plus Code: {PROPERTY.plusCode}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('address', PROPERTY.address)}
+                      className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 px-4 text-[12px] font-medium text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:text-[#D6B265]"
+                    >
+                      {copiedField === 'address' ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#D6B265]" aria-hidden="true" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          Copy
+                        </>
+                      )}
+                    </button>
+                  </dd>
+                </div>
 
-              <div className="py-6">
-                <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
-                  Phone
-                </dt>
-                <dd className="mt-2.5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                  <a
-                    href={PROPERTY.phoneHref}
-                    className="font-serif text-[26px] font-normal tabular-nums text-gold transition-colors hover:text-ink"
-                  >
-                    {PROPERTY.phoneDisplay}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy('phone', PROPERTY.phoneDisplay)}
-                    className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-hairline px-4 text-[12px] font-medium text-ink transition-colors hover:border-gold hover:text-gold"
-                  >
-                    {copiedField === 'phone' ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        Copy
-                      </>
-                    )}
-                  </button>
-                </dd>
-              </div>
+                <div className="py-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B265]">
+                    Phone
+                  </dt>
+                  <dd className="mt-2.5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <a
+                      href={PROPERTY.phoneHref}
+                      className="font-serif text-[26px] font-normal tabular-nums text-[#D6B265] transition-colors hover:text-[#F5F1E8]"
+                    >
+                      {PROPERTY.phoneDisplay}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('phone', PROPERTY.phoneDisplay)}
+                      className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 px-4 text-[12px] font-medium text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:text-[#D6B265]"
+                    >
+                      {copiedField === 'phone' ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#D6B265]" aria-hidden="true" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          Copy
+                        </>
+                      )}
+                    </button>
+                  </dd>
+                </div>
 
-              <div className="py-6">
-                <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
-                  Languages spoken
-                </dt>
-                <dd className="mt-2 text-[15px] text-ink">{PROPERTY.languages.join(', ')}</dd>
-              </div>
-            </dl>
+                <div className="py-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B265]">
+                    Languages spoken
+                  </dt>
+                  <dd className="mt-2 text-[15px] text-[#F5F1E8]">
+                    {PROPERTY.languages.join(', ')}
+                  </dd>
+                </div>
+              </dl>
 
-            <p className="mt-6 border-l border-gold/60 pl-4 text-[13px] leading-relaxed text-muted">
-              No official email address or WhatsApp number is publicly confirmed for Mount View
-              Inn yet. Use the phone line above or book through verified listing platforms.
-            </p>
-          </div>
-
-          <aside className="border-t border-gold pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-hairline lg:pt-0 lg:pl-12">
-            <h2 className="font-serif text-[30px] font-normal text-ink">
-              Verified booking & maps
-            </h2>
-            <p className="mt-3 text-[14px] leading-relaxed text-muted">
-              Check live room rates, availability, and cancellation terms directly on
-              Mount View Inn’s verified third-party listings.
-            </p>
-
-            <div className="mt-8 space-y-3">
-              <button
-                type="button"
-                onClick={openDrawer}
-                className="btn-shimmer inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-cta px-5 text-[13px] font-semibold tracking-[0.04em] text-cta-fg transition-colors hover:bg-cta-hover"
-              >
-                Check dates & reserve
-              </button>
-
-              <div className="flex flex-col divide-y divide-hairline border-y border-hairline text-[14px]">
-                <a
-                  href={EXTERNAL_LINKS.bookingCom}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-4 text-ink transition-colors hover:text-gold"
-                >
-                  <span>Booking.com listing</span>
-                  <ArrowUpRight className="h-4 w-4 text-gold" aria-hidden="true" />
-                </a>
-                <a
-                  href={EXTERNAL_LINKS.agoda}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-4 text-ink transition-colors hover:text-gold"
-                >
-                  <span>Agoda listing</span>
-                  <ArrowUpRight className="h-4 w-4 text-gold" aria-hidden="true" />
-                </a>
-                <a
-                  href={EXTERNAL_LINKS.googleMaps}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-4 text-ink transition-colors hover:text-gold"
-                >
-                  <span>Directions on Google Maps</span>
-                  <ArrowUpRight className="h-4 w-4 text-gold" aria-hidden="true" />
-                </a>
-              </div>
+              <p className="mt-6 border-l-2 border-[#D97E5F] pl-4 text-[13px] leading-relaxed text-[#D0DCD4]">
+                No official email address or WhatsApp number is publicly confirmed for Mount
+                View Inn yet. Use the phone line above or book through verified listing
+                platforms.
+              </p>
             </div>
+          </TiltCard>
 
-            <p className="mt-6 text-[12px] leading-relaxed text-muted tabular-nums">
-              Reference window: {SAMPLE_RATE_WINDOW.shortRangeLabel}. Rates and policies vary
-              by room category and dates.
-            </p>
-          </aside>
+          <TiltCard maxTilt={2.5} sheen edgeGlow className="rounded-[2px] lg:col-span-5">
+            <aside className="flex h-full flex-col justify-between rounded-[2px] border border-hairline border-t-[3px] border-t-terracotta bg-surface p-7 sm:p-9">
+              <div>
+                <h2 className="font-serif text-[30px] font-normal text-ink">
+                  Verified booking & maps
+                </h2>
+                <p className="mt-3 text-[14px] leading-relaxed text-muted">
+                  Check live room rates, availability, and cancellation terms directly on
+                  Mount View Inn’s verified third-party listings.
+                </p>
+
+                <div className="mt-8 space-y-3">
+                  <button
+                    type="button"
+                    onClick={openDrawer}
+                    className="btn-shimmer inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-cta px-5 text-[13px] font-semibold tracking-[0.04em] text-cta-fg transition-colors hover:bg-cta-hover"
+                  >
+                    Check dates & reserve
+                  </button>
+
+                  <a
+                    href={EXTERNAL_LINKS.bookingCom}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-11 items-center justify-between rounded-[2px] bg-[#17523B] px-5 text-[14px] font-medium text-[#F5F1E8] transition-colors hover:bg-[#133A2B]"
+                  >
+                    <span>Booking.com listing</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#D6B265]" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={EXTERNAL_LINKS.agoda}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-11 items-center justify-between rounded-[2px] border border-hairline bg-sand px-5 text-[14px] font-medium text-ink transition-colors hover:border-terracotta hover:text-terracotta"
+                  >
+                    <span>Agoda listing</span>
+                    <ArrowUpRight className="h-4 w-4 text-terracotta" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={EXTERNAL_LINKS.googleMaps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-11 items-center justify-between rounded-[2px] border border-hairline bg-botanical px-5 text-[14px] font-medium text-ink transition-colors hover:border-accent-emerald"
+                  >
+                    <span>Directions on Google Maps</span>
+                    <ArrowUpRight className="h-4 w-4 text-accent-emerald dark:text-gold" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <p className="mt-6 text-[12px] leading-relaxed text-muted tabular-nums">
+                Reference window: {SAMPLE_RATE_WINDOW.shortRangeLabel}. Rates and policies vary
+                by room category and dates.
+              </p>
+            </aside>
+          </TiltCard>
         </div>
       </section>
 
-      {/* Complete House Rules */}
-      <section className="theme-surface border-y border-hairline bg-surface py-20 lg:py-24">
+      {/* Warm Sand House Rules Grid */}
+      <section className="theme-surface border-y border-hairline bg-sand py-20 lg:py-24">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
           <div className="max-w-[60ch]">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
+            <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta">
+              <span aria-hidden="true" className="h-px w-7 bg-terracotta" />
               Policies
             </p>
             <h2 className="mt-2 font-serif text-[32px] font-normal leading-tight text-ink sm:text-[38px]">
@@ -248,93 +278,105 @@ export function ContactPage() {
             </h2>
           </div>
 
-          <dl className="mt-10 grid grid-cols-1 gap-x-12 border-t border-hairline md:grid-cols-2">
-            {HOUSE_RULES.map((rule) => (
-              <div key={rule.label} className="border-b border-hairline py-6">
-                <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold">
-                  {rule.label}
+          <dl className="mt-10 grid grid-cols-1 gap-x-10 gap-y-0 border-t border-hairline md:grid-cols-2">
+            {HOUSE_RULES.map((rule) => {
+              const Icon = getPolicyIcon(rule.label);
+              return (
+                <div key={rule.label} className="flex gap-4 border-b border-hairline py-6">
+                  <Icon className="mt-1 h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-emerald dark:text-gold">
+                      {rule.label}
+                    </dt>
+                    <dd className="mt-1.5 text-[15px] font-medium text-ink">{rule.value}</dd>
+                    {rule.note && (
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{rule.note}</p>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+            <div className="flex gap-4 border-b border-hairline py-6">
+              <Clock className="mt-1 h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-emerald dark:text-gold">
+                  Parking
                 </dt>
-                <dd className="mt-1.5 text-[15px] font-medium text-ink">{rule.value}</dd>
-                {rule.note && (
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{rule.note}</p>
-                )}
+                <dd className="mt-1.5 text-[15px] font-medium text-ink">
+                  Free private parking on site
+                </dd>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+                  Reservation needed in advance through the property.
+                </p>
               </div>
-            ))}
-            <div className="border-b border-hairline py-6">
-              <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold">
-                Parking
-              </dt>
-              <dd className="mt-1.5 text-[15px] font-medium text-ink">
-                Free private parking on site
-              </dd>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                Reservation needed in advance through the property.
-              </p>
             </div>
           </dl>
         </div>
       </section>
 
-      {/* Accessible FAQ Accordion */}
-      <section className="mx-auto max-w-[1360px] px-6 py-20 sm:px-10 lg:px-14 lg:py-24">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
-              FAQ
-            </p>
-            <h2 className="mt-2 font-serif text-[32px] font-normal leading-tight text-ink sm:text-[38px]">
-              Frequently asked questions
-            </h2>
-          </div>
+      {/* Botanical Sage FAQ Accordion */}
+      <section className="theme-surface bg-botanical py-20 lg:py-24">
+        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta">
+                <span aria-hidden="true" className="h-px w-7 bg-terracotta" />
+                FAQ
+              </p>
+              <h2 className="mt-2 font-serif text-[32px] font-normal leading-tight text-ink sm:text-[38px]">
+                Frequently asked questions
+              </h2>
+            </div>
 
-          <div className="divide-y divide-hairline border-y border-hairline lg:col-span-8">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaqIndex === idx;
-              const panelId = `faq-panel-${idx}`;
-              const buttonId = `faq-button-${idx}`;
+            <div className="divide-y divide-hairline border-y border-hairline lg:col-span-8">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                const panelId = `faq-panel-${idx}`;
+                const buttonId = `faq-button-${idx}`;
 
-              return (
-                <div key={item.question}>
-                  <h3>
-                    <button
-                      id={buttonId}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left font-serif text-[20px] font-normal text-ink transition-colors hover:text-gold"
-                    >
-                      <span>{item.question}</span>
-                      <Plus
-                        className={`h-4 w-4 shrink-0 text-gold transition-transform duration-300 ${
-                          isOpen ? 'rotate-45' : ''
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </h3>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: LUXURY_EASE }}
-                        className="overflow-hidden"
+                return (
+                  <div key={item.question}>
+                    <h3>
+                      <button
+                        id={buttonId}
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                        className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left font-serif text-[20px] font-medium text-ink transition-colors hover:text-terracotta"
                       >
-                        <p className="max-w-[66ch] pb-6 text-[14px] leading-relaxed text-muted">
-                          {item.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+                        <span>{item.question}</span>
+                        <Plus
+                          className={`h-4 w-4 shrink-0 text-terracotta transition-transform duration-300 ${
+                            isOpen ? 'rotate-45' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </h3>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={buttonId}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.28, ease: LUXURY_EASE }}
+                          className="overflow-hidden"
+                        >
+                          <p className="max-w-[66ch] pb-6 text-[14px] leading-relaxed text-muted">
+                            {item.answer}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
-export const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
+export const LUXURY_EASE = [0.16, 1, 0.3, 1] as const;
 
 interface MaskedHeadingProps {
   lines: string[];

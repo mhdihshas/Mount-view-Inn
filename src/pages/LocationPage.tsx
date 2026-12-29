@@ -12,6 +12,7 @@ import { PageHeaderBand } from '../components/PageHeaderBand';
 import { CountUp } from '../components/CountUp';
 import { HairlineRule, LUXURY_EASE } from '../components/MotionPrimitives';
 import { Reveal } from '../components/Reveal';
+import { TiltCard } from '../components/SpatialPrimitives';
 
 type DistanceTab = 'all' | 'transport' | 'landmark' | 'dining' | 'airport';
 
@@ -99,20 +100,20 @@ export function LocationPage() {
         title="Location & Kandy Guide"
         subtitle={
           <div className="space-y-1">
-            <p className="text-ink">{PROPERTY.address}</p>
-            <p className="text-[13px] text-muted">Plus Code: {PROPERTY.plusCode}</p>
+            <p className="text-[#F5F1E8]">{PROPERTY.address}</p>
+            <p className="text-[13px] text-[#B9C6BE]">Plus Code: {PROPERTY.plusCode}</p>
           </div>
         }
         aside={
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleCopyAddress}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[2px] border border-hairline px-4 text-[13px] font-medium text-ink transition-colors hover:border-gold hover:text-gold"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[2px] border border-white/25 px-4 text-[13px] font-medium text-[#F5F1E8] transition-colors hover:border-[#D6B265] hover:text-[#D6B265]"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 text-[#D6B265]" aria-hidden="true" />
                   Copied
                 </>
               ) : (
@@ -127,7 +128,7 @@ export function LocationPage() {
               href={EXTERNAL_LINKS.googleMaps}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-shimmer inline-flex h-10 items-center gap-1.5 rounded-[2px] bg-cta px-5 text-[13px] font-semibold text-cta-fg transition-colors hover:bg-cta-hover"
+              className="btn-shimmer inline-flex h-10 items-center gap-1.5 rounded-[2px] bg-[#D6B265] px-5 text-[13px] font-semibold text-[#0B120F] transition-colors hover:bg-[#E3C47D]"
             >
               Open in Google Maps
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -136,60 +137,69 @@ export function LocationPage() {
         }
       />
 
-      {/* Quiet Inline Location Stats */}
+      {/* Colored Score Tiles */}
       <section aria-label="Location rating highlights" className="theme-surface border-b border-hairline bg-surface">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
-          <dl className="grid grid-cols-1 divide-y divide-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            <div className="py-8 sm:pr-8">
-              <dt className="font-serif text-[38px] font-normal leading-none text-gold">
-                <CountUp to={RATINGS.googleMaps.neighborhoodLocationScore} decimals={1} />
-              </dt>
-              <dd className="mt-2 text-[13px] text-muted">
-                Google Neighborhood Score ({RATINGS.googleMaps.neighborhoodLabel})
-              </dd>
-            </div>
-            <div className="py-8 sm:px-8">
-              <dt className="font-serif text-[38px] font-normal leading-none text-ink">
-                <CountUp to={RATINGS.bookingCom.subRatings[2].score} decimals={1} suffix=" / 10" />
-              </dt>
-              <dd className="mt-2 text-[13px] text-muted">
-                Booking.com Location sub-rating
-              </dd>
-            </div>
-            <div className="py-8 sm:pl-8">
-              <dt className="font-serif text-[38px] font-normal leading-none text-gold">
-                <CountUp to={RATINGS.bookingCom.couplesLocationRating} decimals={1} />
-              </dt>
-              <dd className="mt-2 text-[13px] text-muted">
-                Couples Trip Location Rating (Booking.com)
-              </dd>
-            </div>
+        <div className="mx-auto max-w-[1360px] px-6 py-10 sm:px-10 lg:px-14">
+          <dl className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <TiltCard maxTilt={3} sheen edgeGlow className="rounded-[2px]">
+              <div className="h-full rounded-[2px] border-t-[3px] border-t-accent-emerald bg-botanical p-6">
+                <dt className="font-serif text-[40px] font-normal leading-none text-accent-emerald dark:text-[#66C79A]">
+                  <CountUp to={RATINGS.googleMaps.neighborhoodLocationScore} decimals={1} />
+                </dt>
+                <dd className="mt-2 text-[13px] text-muted">
+                  Google Neighborhood Score ({RATINGS.googleMaps.neighborhoodLabel})
+                </dd>
+              </div>
+            </TiltCard>
+            <TiltCard maxTilt={3} sheen edgeGlow className="rounded-[2px]">
+              <div className="h-full rounded-[2px] border-t-[3px] border-t-terracotta bg-blush p-6">
+                <dt className="font-serif text-[40px] font-normal leading-none text-terracotta">
+                  <CountUp to={RATINGS.bookingCom.subRatings[2].score} decimals={1} suffix=" / 10" />
+                </dt>
+                <dd className="mt-2 text-[13px] text-muted">
+                  Booking.com Location sub-rating
+                </dd>
+              </div>
+            </TiltCard>
+            <TiltCard maxTilt={3} sheen edgeGlow className="rounded-[2px]">
+              <div className="h-full rounded-[2px] border-t-[3px] border-t-gold bg-sand p-6">
+                <dt className="font-serif text-[40px] font-normal leading-none text-gold">
+                  <CountUp to={RATINGS.bookingCom.couplesLocationRating} decimals={1} />
+                </dt>
+                <dd className="mt-2 text-[13px] text-muted">
+                  Couples Trip Location Rating (Booking.com)
+                </dd>
+              </div>
+            </TiltCard>
           </dl>
         </div>
       </section>
 
-      {/* Seamless Map Embed */}
-      <section className="mx-auto max-w-[1360px] px-6 pt-14 pb-12 sm:px-10 lg:px-14 lg:pt-20">
-        <div className="aspect-[16/9] min-h-[340px] w-full overflow-hidden bg-photo-mat sm:min-h-[420px]">
-          <iframe
-            title="Mount View Inn location map on Google Maps"
-            src={EXTERNAL_LINKS.googleMapsEmbedSrc}
-            width="600"
-            height="450"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="h-full w-full"
-          />
+      {/* Botanical Sage Map Showcase Band (100% FLAT iframe) */}
+      <section className="theme-surface bg-botanical py-14 lg:py-20">
+        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
+          <div className="h-[280px] w-full overflow-hidden rounded-[2px] border border-hairline bg-surface shadow-[0_20px_42px_-26px_rgba(11,18,15,0.45)] sm:aspect-[16/9] sm:h-auto sm:min-h-[420px]">
+            <iframe
+              title="Mount View Inn location map on Google Maps"
+              src={EXTERNAL_LINKS.googleMapsEmbedSrc}
+              width="600"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="h-full w-full"
+            />
+          </div>
         </div>
       </section>
 
       {/* Categorized Distance Ledger */}
-      <section className="mx-auto max-w-[1360px] px-6 pt-8 pb-24 sm:px-10 lg:px-14">
+      <section className="mx-auto max-w-[1360px] px-6 py-20 sm:px-10 lg:px-14 lg:py-24">
         <div className="flex flex-col justify-between gap-6 border-b border-hairline pb-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
+            <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta">
+              <span aria-hidden="true" className="h-px w-7 bg-terracotta" />
               Distances
             </p>
             <h2 className="mt-2 font-serif text-[32px] font-normal leading-tight text-ink sm:text-[38px]">
@@ -207,8 +217,10 @@ export function LocationPage() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative cursor-pointer pb-2 text-[13px] font-medium tracking-[0.02em] transition-colors ${
-                    isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                  className={`relative cursor-pointer pb-2 text-[13px] font-semibold tracking-[0.02em] transition-colors ${
+                    isActive
+                      ? 'text-accent-emerald dark:text-gold'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   {tab.label}
@@ -217,7 +229,7 @@ export function LocationPage() {
                       layoutId="location-filter-line"
                       transition={{ duration: 0.3, ease: LUXURY_EASE }}
                       aria-hidden="true"
-                      className="absolute right-0 bottom-0 left-0 h-px bg-gold"
+                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-terracotta"
                     />
                   )}
                 </button>
@@ -231,7 +243,7 @@ export function LocationPage() {
             <Reveal key={group.category}>
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-4">
-                  <h3 className="font-serif text-[26px] font-normal text-ink">
+                  <h3 className="font-serif text-[26px] font-medium text-ink">
                     {group.title}
                   </h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-muted">
@@ -252,7 +264,7 @@ export function LocationPage() {
                               </span>
                             )}
                           </dt>
-                          <dd className="shrink-0 font-serif text-[19px] tabular-nums text-gold">
+                          <dd className="shrink-0 font-serif text-[19px] font-medium tabular-nums text-accent-emerald dark:text-gold">
                             {item.distance}
                           </dd>
                         </div>
@@ -266,7 +278,7 @@ export function LocationPage() {
           ))}
         </div>
 
-        <p className="mt-14 border-l border-gold/60 pl-4 text-[13px] leading-relaxed text-muted">
+        <p className="mt-14 border-l-2 border-terracotta pl-4 text-[13px] leading-relaxed text-muted">
           Note on estimates: Kandy Colombo Intercity Bus Station (~890 m), Temple of the
           Sacred Tooth Relic (~1.7 km), and Bandaranaike International Airport (~83 km) are
           Agoda estimates. Kandy railway station is listed at 850 m on Booking.com (Agoda
