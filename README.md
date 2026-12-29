@@ -45,3 +45,4 @@ Built with verified property photos and publicly listed details — zero stock p
 ├── index.html           # SEO metadata, Open Graph tags, favicon, JSON-LD schema
 └── vite.config.ts
 
+**Live Demo:** [mount-view-inn.pages.dev](https://mount-view-inn.pages.dev)
